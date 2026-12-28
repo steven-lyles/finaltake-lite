@@ -298,17 +298,17 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 ## Milestones and acceptance criteria
 
 **M0. Project and engine build.** Link the package: in Xcode, add the repo root as a local package and link `FinalTakeCore` to the app target.
-- [ ] The app and the engine build for iOS with no errors. This is the engine's first iOS build, and the recent engine changes have never been compiled.
-- [ ] `swift test` passes on the Mac.
-- [ ] The engine smoke test returns a result on the sample photos, and its colors match the base photo.
+- [x] The app and the engine build for iOS with no errors. This is the engine's first iOS build, and the recent engine changes have never been compiled.
+- [x] `swift test` passes on the Mac.
+- [x] The engine smoke test returns a result on the sample photos, and its colors match the base photo.
 
 **M1. Screens.** Home (with and without photos), overlay, Final Take and About, built as SwiftUI previews with the sample images. Generate does nothing yet (`// TODO: Implement`).
-- [ ] Every screen matches its mockup on the smallest and largest supported iPhones.
-- [ ] About opens and closes, and Reset leads to the no-photos screen. Each has a UI test.
+- [x] Every screen matches its mockup on the smallest and largest supported iPhones.
+- [x] About opens and closes, and Reset leads to the no-photos screen. Each has a UI test.
 
 **M2. Photos.** Access states, auto-load, and adding photos with the picker.
-- [ ] Full, limited and denied access behave as in the table.
-- [ ] App logic tests for the photo set pass, and every arrow to and from the picker has a UI test.
+- [x] Full, limited and denied access behave as in the table.
+- [x] App logic tests for the photo set pass, and every arrow to and from the picker has a UI test.
 
 **M3. Generation.** Loading, progress, cancel, outcomes, and moving to and from Final Take.
 - [ ] Every row of the outcomes table has a unit test.
