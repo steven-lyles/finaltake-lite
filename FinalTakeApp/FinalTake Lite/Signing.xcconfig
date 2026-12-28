@@ -1,12 +1,19 @@
 // Shared signing settings for all targets. Safe to commit: it holds no team ID.
 //
-// Your own Apple Developer Team ID goes in ../Config/Signing.local.xcconfig.
-// That file is ignored by git. Copy ../Config/Signing.local.xcconfig.example to create it.
+// Your own Apple Developer Team ID, and optionally your own bundle ID prefix, go in
+// ../Config/Signing.local.xcconfig. That file is ignored by git.
+// Copy ../Config/Signing.local.xcconfig.example to create it.
 //
 // This file sits in the app's folder but is excluded from the app target (see the
 // project's membership exceptions), so it is never bundled into the app.
 
 CODE_SIGN_STYLE = Automatic
+
+// The start of every bundle ID: $(APP_BUNDLE_PREFIX).FinalTake-Lite and so on.
+// The default belongs to the project owner. Bundle IDs are unique across all Apple
+// developer accounts, so to run on your own iPhone set your own prefix in the local file.
+// It must come above the include below, so that the local file can override it.
+APP_BUNDLE_PREFIX = com.stevenlyles
 
 // The "?" makes the include optional, so the project still builds (for the
 // Simulator) when the local file doesn't exist yet.

@@ -5,3 +5,9 @@
 // details. It is 10 characters, letters and digits.
 
 DEVELOPMENT_TEAM = YOUR_TEAM_ID_HERE
+
+// Needed only if you run on your own iPhone with your own developer account.
+// Bundle IDs are unique across all Apple developer accounts, so the project's
+// default prefix (com.stevenlyles) will not work for you. Uncomment this line and
+// use a reverse-domain prefix that is yours, for example com.yourname.
+// APP_BUNDLE_PREFIX = com.yourname
