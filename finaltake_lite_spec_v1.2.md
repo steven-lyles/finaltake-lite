@@ -128,13 +128,19 @@ On first launch, call `PHPhotoLibrary.requestAuthorization(for: .readWrite)`. iO
 | Limited | The same, from the photos the user allowed, plus a small dismissible notice: "FinalTake can only see the photos you selected." with a **Choose More** button |
 | Denied or restricted | The no-photos screen, with "Allow photo access to load your latest shots automatically." and an **Open Settings** button. The photo picker still works, because it needs no permission |
 
+- **Choose More** opens iOS's own screen for choosing which photos the app may see (`presentLimitedLibraryPicker`), not the photo picker below. When the user finishes, Home reloads as it does after the background (see Home).
+- The notice stays dismissed until the app is next launched. The choice is not saved, so `@AppStorage` and a privacy manifest are not needed for it.
+- Set `PHPhotoLibraryPreventAutomaticLimitedAccessAlert` to `YES`, so iOS does not show its own limited-access alert on top of the notice.
+- The "Allow photo access" message belongs to the no-photos screen. It goes away as soon as Home holds a photo, for example one chosen with the picker.
+- When the user comes back from Settings with access changed, Home treats it like any return from the background.
+
 ### Home
 
 **Top row:** About (`info`, left), title "Selected Photos", Reset (`arrow.clockwise`, right, label "Clear photos").
 
 **Auto-loaded photos**
 1. Take the newest images in the library, ignoring videos and screenshots.
-2. Start with the newest one and add the next older photo while it was taken **within 5 minutes** of the photo before it (Proposed). Stop at the first longer gap or at **6** photos.
+2. Start with the newest one and add the next older photo while it was taken **within 5 minutes** of the photo before it (Proposed), so the whole set may span longer than 5 minutes. Stop at the first longer gap, at a photo without a date, or at **6** photos.
 3. If fewer than 2 qualify, show the no-photos screen.
 
 This keeps unrelated photos out of the set. It doesn't apply to photos the user chooses.
@@ -155,7 +161,7 @@ This keeps unrelated photos out of the set. It doesn't apply to photos the user 
 - **No photos:** two empty outlined squares and "Add at least 2 photos", as in `home-no-photos.png`. Reset and Generate are disabled.
 - **One photo:** show it with the same hint. Generate is disabled and Reset is enabled.
 - **Reset** clears the set at once, without a prompt.
-- The set lasts while the app is running. On return from the background, auto-load again **only if the user hasn't changed the set**. Removing, adding, clearing and generating all count as changes, so the photos behind a Final Take are always still there to generate again. If a chosen photo has since been deleted from the library, drop it.
+- The set lasts while the app is running. On return from the background, auto-load again **only if the user hasn't changed the set**. Removing, adding, clearing and generating all count as changes, so the photos behind a Final Take are always still there to generate again. If a chosen photo has since been deleted from the library, drop it. Check this only with full access: with limited or denied access, a photo the app can't find may only be hidden from it, so keep it.
 
 **Bottom row**
 - **Generate** (`wand.and.sparkles`, left): shows a full-screen overlay with a progress bar and **Cancel**, and calls the engine. Disable screen auto-lock while it runs.
@@ -169,7 +175,7 @@ After ✓, add the selection to the photos on Home and skip duplicates. There is
 
 **At 10 photos:** disable Choose photos and show the hint "10 photos is the limit. Remove one to add another."
 
-Photos chosen this way may not be readable through the photo library (limited or denied access), so load them from the picker item, not by identifier.
+Photos chosen this way may not be readable through the photo library (limited or denied access), so load them from the picker item, not by identifier. Make the grid thumbnail from the loaded data. Take the capture date, used for the order, from the photo's EXIF "date taken", read as local time because EXIF has no time zone. Auto-loaded photos use the library's creation date. Skip any item that fails to load.
 
 ### Final Take
 
@@ -284,6 +290,10 @@ If the two ranges overlap too much to separate, stop and report it. The engine w
 
 Put the photo library behind a protocol so tests can replace it. Don't do that for the engine.
 
+**Scripted photo library (debug builds only).** UI tests must not depend on the Simulator's library or on the permission prompt, so debug builds read launch arguments: `-seedSamplePhotos` makes the library hold the six sample photos, and `-fakePhotoAccess full|limited|denied` sets the access level (default `full`). With neither, the app uses the real library. Release builds ignore both.
+
+**Picker UI tests** use the real system picker, which shows the Simulator's own library. They need at least 4 photos there and are skipped otherwise (see Sample images for `simctl addmedia`).
+
 ---
 ## Milestones and acceptance criteria
 
@@ -341,3 +351,4 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - Choosing photos only adds to the set, and Start over goes straight to Home. Both prompts ("Replace or Add" and "Save your Final Take?") are gone.
 - Results are limited to about 12 MP.
 - Added the app flow, testing, calibration, milestones and acceptance criteria. Project rules moved here from `CLAUDE.md`.
+- Settled during Milestone 2: what "Choose More" does, how long the limited notice stays dismissed, when the deleted-photo check applies, where picked photos get their date, and the debug launch arguments for UI tests.
