@@ -289,6 +289,78 @@
           }
         }
       }
+    },
+    "FinalTake can only see the photos you selected.": {
+      "comment": "Notice on Home when the user shared only some of their photos with the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FinalTake can only see the photos you selected."
+          }
+        }
+      }
+    },
+    "Choose More": {
+      "comment": "Button in the limited access notice. Opens iOS's screen for sharing more photos with the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose More"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "comment": "Accessibility label of the button that closes the limited access notice.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        }
+      }
+    },
+    "Allow photo access to load your latest shots automatically.": {
+      "comment": "Message on the no-photos screen when photo access is denied.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow photo access to load your latest shots automatically."
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "comment": "Button that opens the iOS Settings page for this app so the user can allow photo access.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "%lld photos is the limit. Remove one to add another.": {
+      "comment": "Hint on Home when the set is full. The number is the most photos the app accepts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos is the limit. Remove one to add another."
+          }
+        }
+      }
     }
   }
 }

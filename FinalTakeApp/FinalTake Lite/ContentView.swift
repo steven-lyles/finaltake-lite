@@ -1,18 +1,18 @@
 import SwiftUI
 
-/// The app's root view. Milestone 1 shows only Home; the flow to Final Take comes in Milestone 3.
+/// The app's root view. Milestone 2 shows only Home; the flow to Final Take comes in Milestone 3.
 struct ContentView: View {
   var body: some View {
-    HomeView(viewModel: HomeViewModel(photos: Self.launchPhotos))
+    HomeView(viewModel: HomeViewModel(library: Self.photoLibrary))
   }
 
-  /// Photos to start with. Always empty in release builds; debug builds can be launched with
-  /// `-seedSamplePhotos` so UI tests have photos to work with before Milestone 2 loads real ones.
-  private static var launchPhotos: [SelectedPhoto] {
+  /// The real photo library. Debug builds can swap in a scripted one with launch arguments,
+  /// so UI tests don't depend on what is in the Simulator's library (see `LaunchPhotoLibrary`).
+  private static var photoLibrary: any PhotoLibraryProviding {
     #if DEBUG
-    SampleData.isRequestedAtLaunch ? SampleData.photos : []
+    LaunchPhotoLibrary.library
     #else
-    []
+    SystemPhotoLibrary()
     #endif
   }
 }

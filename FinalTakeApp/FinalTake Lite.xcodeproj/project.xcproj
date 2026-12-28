@@ -17,6 +17,7 @@
     },
   ],
   "files": [
+    { "path": "FinalTake-Lite-Info.plist" },
     { "path": "<PROJECT>/../CLAUDE.md" },
     {
       "kind": "group",
@@ -131,6 +132,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "FinalTake-Lite-Info.plist",
         "INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription": "FinalTake Lite saves your Final Take to your photo library.",
         "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "FinalTake Lite shows your most recent group photos so you can combine everyone's best look into one picture. Photos stay on your iPhone.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
