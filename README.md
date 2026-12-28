@@ -18,3 +18,13 @@ The Simulator and `swift test` need none of this. Only a real iPhone does, becau
 6. The first time, turn on **Developer Mode** on the iPhone (Settings → Privacy & Security → Developer Mode). If iOS says the developer is untrusted, approve it under Settings → General → VPN & Device Management.
 
 Don't choose a team in Xcode's Signing & Capabilities tab. Xcode would write your Team ID into the project file, and it would end up in the public repo. Never commit `Signing.local.xcconfig`.
+
+## Sample photos for the Simulator
+
+Five of the UI tests open the system photo picker, which shows the Simulator's own photo library. They need at least 4 photos there and skip themselves otherwise. A skipped test is not a failure, so a green run can hide them. To load the six sample photos:
+
+1. Start the Simulator you test on: open Device Hub and start the device (for example iPhone 18 Pro), or run the app in Xcode with that device as the destination.
+2. From the repo root, run `scripts/load-sample-photos.sh`.
+3. If more than one Simulator is running, the script lists them and stops. Run it again with the id in parentheses: `scripts/load-sample-photos.sh <device id>`.
+
+Do this once for each Simulator you test on. Running it again adds a second copy of the photos, which does no harm. The photos come from `design/sample-images/` and are never added to the app.

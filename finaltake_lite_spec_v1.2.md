@@ -79,7 +79,7 @@ The flowchart's source, for people only, is [App Usage Flow in Lucid](https://lu
 **Mockup files:** `home-photos-selected`, `home-no-photos`, `photo-selection`, `final-take`, `about-contact-info`. The `group-0N-thumb` files are cropped thumbnails used to build the mockups.
 
 **Sample images** (`design/sample-images/`): six AI-generated photos of five fictional adults (`group/group-01` to `group-06`, in shooting order, 14 to 27 seconds apart) and `final-take.jpeg`, a stand-in for engine output.
-- Load them in the Simulator with `xcrun simctl addmedia booted design/sample-images/group/*`.
+- Load them in the Simulator with `scripts/load-sample-photos.sh` (it wraps `xcrun simctl addmedia`; the README has the steps). Without them the photo picker UI tests skip.
 - `final-take.jpeg` is for SwiftUI previews of the Final Take screen and for the save test. The running app never shows it.
 - They may be used as an engine **smoke test** (does it run and return a result?). They don't show real quality, speed or memory use: they are 1 MP, and iPhone photos are 12 to 48 MP.
 - Never ship them in the release app. Keep them in the test target or in debug-only resources.
