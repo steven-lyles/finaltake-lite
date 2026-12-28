@@ -170,7 +170,7 @@ swift test
 | `  Report.swift` | JSON report, annotated images, export |
 | `Sources/ImageProto/` | The Mac app (SwiftUI) |
 | `Sources/ftproto/` | The command-line runner |
-| `Tests/FinalTakeCoreTests/` | Unit tests: scoring math, thresholds, tiling and merging, swap geometry |
+| `FinalTakeCoreTests/Original/` | The original unit tests: scoring math, thresholds, tiling and merging, swap geometry |
 
 All coordinates in FinalTakeCore are pixels of the upright analysis image, with the origin at the top left.
 
