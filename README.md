@@ -1,0 +1,20 @@
+# FinalTake Lite
+
+A public prototype iPhone app. Give it a series of group photos and it builds one picture in which everyone looks their best, using each person's own face from another shot.
+
+The app is in `FinalTakeApp/`, the engine is the `FinalTakeCore` Swift package, and the behavior is described in `finaltake_lite_spec_v1.2.md`.
+
+## Running on your own iPhone
+
+You need **Xcode 27 or later** and an Apple Developer account (a free account works for your own device).
+
+The Simulator and `swift test` need none of this. Only a real iPhone does, because signing and bundle IDs are tied to a developer account.
+
+1. Clone the repo into a folder named `finaltake-lite`, which is the default. The project finds the engine package through the path `../../finaltake-lite`.
+2. Copy `FinalTakeApp/Config/Signing.local.xcconfig.example` to `FinalTakeApp/Config/Signing.local.xcconfig`. Git ignores the copy, so your details never reach the repo.
+3. In your copy, replace `YOUR_TEAM_ID_HERE` with your Team ID. Find it at [developer.apple.com/account](https://developer.apple.com/account) under Membership details. It is 10 letters and digits.
+4. In your copy, uncomment `APP_BUNDLE_PREFIX` and set a reverse-domain prefix that is yours, for example `com.yourname`. Bundle IDs are unique across all Apple developer accounts, so the project's default prefix will not work for you.
+5. Open `FinalTake Lite.xcworkspace`, choose your iPhone as the run destination, and press Run.
+6. The first time, turn on **Developer Mode** on the iPhone (Settings → Privacy & Security → Developer Mode). If iOS says the developer is untrusted, approve it under Settings → General → VPN & Device Management.
+
+Don't choose a team in Xcode's Signing & Capabilities tab. Xcode would write your Team ID into the project file, and it would end up in the public repo. Never commit `Signing.local.xcconfig`.
