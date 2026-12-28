@@ -48,7 +48,7 @@ This version is a **public prototype**, not a final product. The real engine is 
 | `FinalTakeCore/` | The engine |
 | `FinalTakeCoreTests/` | Engine unit tests: no Vision, no photos |
 | `Package.swift` | Builds the engine as a Swift package |
-| `HANDOFF.md`, `README 2.md` | How the engine works, its settings and its decisions log |
+| `HANDOFF.md`, `ENGINE.md` | How the engine works, its settings and its decisions log |
 | `design/` | Flowchart, mockups, icons and sample photos |
 
 ### Repo rules
@@ -196,7 +196,7 @@ A sheet with the title "About" and a `checkmark` button. From top to bottom, as 
 ### App icon
 
 The App Store icon must be a square, full-bleed 1024×1024 image with no transparency. `final-take-iOS-Default-1024x1024@1x.png` can't be used as it is, because its corners are transparent.
-- **For now:** place `final-take-icon-image.png` on a full black square.
+- **For now:** `AppIcon-1024.png` in the asset catalog, made from `final-take-icon-image.png` on a square with the designed icon's dark gradient. It has no dark or tinted version.
 - **For release:** a final square PNG or a layered Icon Composer file.
 
 ---
