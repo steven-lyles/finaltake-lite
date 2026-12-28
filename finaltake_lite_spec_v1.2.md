@@ -54,7 +54,6 @@ This version is a **public prototype**, not a final product. The real engine is 
 ### Repo rules
 - The repo is **public**. Never commit certificates, provisioning profiles, team IDs, keys, tokens or real photos.
 - The engine stays a **separate package**. Never add its files to the app target: that target defaults code to the main thread, which would freeze the screen during generation.
-- Existing engine files keep their 4-space indentation and current function sizes, so they stay comparable with the engine author's copy. New files follow `CLAUDE.md`.
 - `design/icons/` is brand artwork, all rights reserved, and not covered by the MIT license.
 - Work on one milestone at a time. At the end of each: build, run the tests, summarize what changed and what's left, and stop for review.
 - Small commits, one logical change each.
