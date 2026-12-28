@@ -1,0 +1,294 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Selected Photos": {
+      "comment": "Title at the top of Home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected Photos"
+          }
+        }
+      }
+    },
+    "Add at least 2 photos": {
+      "comment": "Hint on Home while fewer than 2 photos are selected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add at least 2 photos"
+          }
+        }
+      }
+    },
+    "About": {
+      "comment": "Title of the About sheet, and the label of the About button on Home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "Done": {
+      "comment": "Accessibility label of the checkmark button that closes the About sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Clear photos": {
+      "comment": "Accessibility label of the Reset button on Home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear photos"
+          }
+        }
+      }
+    },
+    "Generate Final Take": {
+      "comment": "Accessibility label of the Generate button on Home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate Final Take"
+          }
+        }
+      }
+    },
+    "Choose photos": {
+      "comment": "Accessibility label of the button that opens the photo picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose photos"
+          }
+        }
+      }
+    },
+    "Remove photo": {
+      "comment": "Accessibility label of the badge that removes a photo from the set.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove photo"
+          }
+        }
+      }
+    },
+    "Selected photo": {
+      "comment": "Accessibility label of a photo thumbnail on Home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected photo"
+          }
+        }
+      }
+    },
+    "Creating your Final Take": {
+      "comment": "Text on the overlay shown while the Final Take is being created.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating your Final Take"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "comment": "Button on the generating overlay that stops the work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "The Final Take": {
+      "comment": "Title of the result screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Final Take"
+          }
+        }
+      }
+    },
+    "Your Final Take": {
+      "comment": "Accessibility label of the result image.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Final Take"
+          }
+        }
+      }
+    },
+    "Save to Photos": {
+      "comment": "Accessibility label of the Save button on the result screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Photos"
+          }
+        }
+      }
+    },
+    "Start over": {
+      "comment": "Accessibility label of the button that discards the result and returns to Home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start over"
+          }
+        }
+      }
+    },
+    "FinalTake Lite": {
+      "comment": "The app's name, shown on the About sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FinalTake Lite"
+          }
+        }
+      }
+    },
+    "Version %@ build %@": {
+      "comment": "Version line on the About sheet. First is the version, such as 1.0.1; second is the build number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ build %@"
+          }
+        }
+      }
+    },
+    "Built in the…": {
+      "comment": "Credit line on the About sheet, followed by the studio name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built in the…"
+          }
+        }
+      }
+    },
+    "Ōkami Forge": {
+      "comment": "Studio name on the About sheet. Not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ōkami Forge"
+          }
+        }
+      }
+    },
+    "A Steven Lyles Venture": {
+      "comment": "Credit line under the studio logo on the About sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Steven Lyles Venture"
+          }
+        }
+      }
+    },
+    "Feedback & Issues:": {
+      "comment": "Label above the feedback email address on the About sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback & Issues:"
+          }
+        }
+      }
+    },
+    "[okami.forge@pm.me](mailto:okami.forge@pm.me)": {
+      "comment": "The feedback email address as a mail link. Keep the address unchanged.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[okami.forge@pm.me](mailto:okami.forge@pm.me)"
+          }
+        }
+      }
+    },
+    "Improved %lld of %lld faces. The others didn't have a better match.": {
+      "comment": "Shown under the result when some faces could not be improved. First number: improved faces. Second number: total faces.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Improved %lld of %lld faces. The others didn't have a better match."
+          }
+        }
+      }
+    },
+    "Someone in your group isn't in this picture.": {
+      "comment": "Shown under the result when a person from the group is not in the base photo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone in your group isn't in this picture."
+          }
+        }
+      }
+    }
+  }
+}
