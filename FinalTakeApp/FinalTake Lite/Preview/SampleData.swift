@@ -18,6 +18,9 @@ enum SampleData {
     return UIImage(contentsOfFile: path) ?? UIImage()
   }
 
+  /// When the first sample photo was "taken". The others follow 20 seconds apart, as in the real set.
+  private static let firstPhotoDate = Date(timeIntervalSinceReferenceDate: 800_000_000)
+
   /// The six group photos in shooting order, `group-01` to `group-06`.
   static var photos: [SelectedPhoto] { photos(count: 6) }
 
@@ -27,7 +30,8 @@ enum SampleData {
       let number = index % 6 + 1
       return SelectedPhoto(
         id: "group-0\(number)-\(index)",
-        thumbnail: image(at: "design/sample-images/group/group-0\(number).jpeg")
+        thumbnail: image(at: "design/sample-images/group/group-0\(number).jpeg"),
+        captureDate: firstPhotoDate.addingTimeInterval(Double(index) * 20)
       )
     }
   }
