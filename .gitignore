@@ -70,3 +70,6 @@ design/sample-images/AI-Group-shots.zip
 # Real test photos and engine output: never commit
 datasets/
 output/
+
+# Local code-signing settings (contain your Apple Developer Team ID): never commit
+FinalTakeApp/Config/Signing.local.xcconfig

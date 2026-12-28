@@ -1,0 +1,7 @@
+// Copy this file to "Signing.local.xcconfig" in the same folder and enter your
+// own Team ID. The copy is ignored by git and must never be committed.
+//
+// Find your Team ID at https://developer.apple.com/account, under Membership
+// details. It is 10 characters, letters and digits.
+
+DEVELOPMENT_TEAM = YOUR_TEAM_ID_HERE
