@@ -1,6 +1,6 @@
 # FinalTake image prototype
 
-> **In this repo:** this is the engine author's README, kept for its settings table, decisions log and explanations. Only the engine (`FinalTakeCore/`) and new unit tests (`FinalTakeCoreTests/`) are here. The Mac app (`ImageProto`), the command-line runner (`ftproto`), the original tests and the `Sources/` and `Tests/` folders are not, so the commands for them don't work here. See `HANDOFF.md` for how the app uses the engine.
+> **In this repo:** this is the engine author's README, kept for its settings table, decisions log and explanations. Only the engine (`FinalTakeCore/`) and its tests (`FinalTakeCoreTests/`) are here. The original engine tests are now in `FinalTakeCoreTests/Original/`, next to the newer unit tests, and `swift test` runs both. The Mac app (`ImageProto`), the command-line runner (`ftproto`) and the `Sources/` and `Tests/` folders are not here, so the commands for them don't work here. See `HANDOFF.md` for how the app uses the engine.
 
 A Mac prototype for FinalTake's image-processing pipeline. It runs the pipeline one step at a time on a folder of real photos so we can see and tune the results before anything goes into the iPhone app. The app's user flow is separate (Steven's repo); this is only the image side.
 
