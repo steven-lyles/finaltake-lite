@@ -1,43 +1,55 @@
-//
-//  FinalTake_LiteUITests.swift
-//  FinalTake LiteUITests
-//
-//  Created by Steven Lyles on 2026.12.27.
-//
-
 import XCTest
 
+/// Milestone 1 navigation tests: the arrows on Home that need no photo access and no engine.
 final class FinalTake_LiteUITests: XCTestCase {
+  override func setUpWithError() throws {
+    continueAfterFailure = false
+  }
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+  /// Launches the app. `-seedSamplePhotos` (debug builds only) starts Home with the six sample photos.
+  @MainActor
+  private func launchApp(withPhotos: Bool) -> XCUIApplication {
+    let app = XCUIApplication()
+    if withPhotos { app.launchArguments += ["-seedSamplePhotos"] }
+    app.launch()
+    return app
+  }
 
-        // In UI tests it is usually best to stop immediately when a failure occurs.
-        continueAfterFailure = false
+  /// Flowchart: Home ── info ──► About sheet ── ✓ ──► Home.
+  @MainActor
+  func testAboutOpensAndCloses() throws {
+    let app = launchApp(withPhotos: true)
+    XCTAssertTrue(app.staticTexts["Selected Photos"].exists)
 
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
-    }
+    app.buttons["About"].tap()
+    XCTAssertTrue(app.staticTexts["FinalTake Lite"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["Done"].exists)
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
+    app.buttons["Done"].tap()
+    XCTAssertTrue(app.staticTexts["FinalTake Lite"].waitForNonExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["Selected Photos"].exists)
+  }
 
-    @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
-        let app = XCUIApplication()
-        app.launch()
+  /// Flowchart: Home ── reset ──► Home, no photos. Reset and Generate end up disabled.
+  @MainActor
+  func testResetLeadsToTheNoPhotosScreen() throws {
+    let app = launchApp(withPhotos: true)
+    XCTAssertTrue(app.buttons["Clear photos"].isEnabled)
+    XCTAssertTrue(app.buttons["Generate Final Take"].isEnabled)
+    XCTAssertFalse(app.staticTexts["Add at least 2 photos"].exists)
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
-    }
+    app.buttons["Clear photos"].tap()
 
-    @MainActor
-    func testLaunchPerformance() throws {
-        // This measures how long it takes to launch your application.
-        measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
-        }
-    }
+    XCTAssertTrue(app.staticTexts["Add at least 2 photos"].waitForExistence(timeout: 5))
+    XCTAssertFalse(app.buttons["Clear photos"].isEnabled)
+    XCTAssertFalse(app.buttons["Generate Final Take"].isEnabled)
+  }
+
+  /// With no photos, the app starts on the no-photos screen.
+  @MainActor
+  func testLaunchWithoutPhotosShowsTheNoPhotosScreen() throws {
+    let app = launchApp(withPhotos: false)
+    XCTAssertTrue(app.staticTexts["Add at least 2 photos"].exists)
+    XCTAssertFalse(app.buttons["Generate Final Take"].isEnabled)
+  }
 }
