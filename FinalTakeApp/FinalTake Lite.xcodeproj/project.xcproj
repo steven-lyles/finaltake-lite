@@ -17,6 +17,69 @@
     },
   ],
   "files": [
+    { "path": "<PROJECT>/../CLAUDE.md" },
+    {
+      "kind": "group",
+      "path": "<PROJECT>/../design",
+      "children": [
+        {
+          "kind": "group",
+          "path": "flow",
+          "children": [
+            { "path": "app-usage-flow.png" },
+          ],
+        }, {
+          "kind": "group",
+          "path": "icons",
+          "children": [
+            { "path": "final-take-icon-image.png" },
+            { "path": "final-take-iOS-Default-1024x1024@1x.png" },
+            { "path": "LICENSE" },
+            { "path": "okami-forge-footer-900.png" },
+          ],
+        }, {
+          "kind": "group",
+          "path": "mockups",
+          "children": [
+            { "path": "about-contact-info.png" },
+            { "path": "final-take.png" },
+            { "path": "group-01-thumb.png" },
+            { "path": "group-02-thumb.png" },
+            { "path": "group-03-thumb.png" },
+            { "path": "group-04-thumb.png" },
+            { "path": "group-05-thumb.png" },
+            { "path": "group-06-thumb.png" },
+            { "path": "home-no-photos.png" },
+            { "path": "home-photos-selected.png" },
+            { "path": "photo-selection.png" },
+          ],
+        }, {
+          "kind": "group",
+          "path": "sample-images",
+          "children": [
+            {
+              "kind": "group",
+              "path": "group",
+              "children": [
+                { "path": "group-01.jpeg" },
+                { "path": "group-02.jpeg" },
+                { "path": "group-03.jpeg" },
+                { "path": "group-04.jpeg" },
+                { "path": "group-05.jpeg" },
+                { "path": "group-06.jpeg" },
+              ],
+            },
+            { "path": "AI-Group-shots.zip" },
+            { "path": "final-take.jpeg" },
+          ],
+        },
+      ],
+    },
+    { "path": "<PROJECT>/../finaltake_lite_spec_v1.2.md" },
+    { "path": "<PROJECT>/../HANDOFF.md" },
+    { "path": "<PROJECT>/../LICENSE" },
+    { "path": "<PROJECT>/../README.md" },
+    { "path": "<PROJECT>/../thresholds.json" },
     { "kind": "folder", "path": "FinalTake Lite", "target-membership": [ "FinalTake Lite" ] },
     { "kind": "folder", "path": "FinalTake LiteTests", "target-membership": [ "FinalTake LiteTests" ] },
     { "kind": "folder", "path": "FinalTake LiteUITests", "target-membership": [ "FinalTake LiteUITests" ] },
