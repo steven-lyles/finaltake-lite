@@ -1,0 +1,13 @@
+// Shared signing settings for all targets. Safe to commit: it holds no team ID.
+//
+// Your own Apple Developer Team ID goes in ../Config/Signing.local.xcconfig.
+// That file is ignored by git. Copy ../Config/Signing.local.xcconfig.example to create it.
+//
+// This file sits in the app's folder but is excluded from the app target (see the
+// project's membership exceptions), so it is never bundled into the app.
+
+CODE_SIGN_STYLE = Automatic
+
+// The "?" makes the include optional, so the project still builds (for the
+// Simulator) when the local file doesn't exist yet.
+#include? "../Config/Signing.local.xcconfig"

@@ -1,8 +1,8 @@
 {
   "default-configuration": "Release",
   "configurations": [
-    "Debug",
-    "Release",
+    { "name": "Debug", "file": { "anchor": "FinalTake Lite", "relative-path": "Signing.xcconfig" } },
+    { "name": "Release", "file": { "anchor": "FinalTake Lite", "relative-path": "Signing.xcconfig" } },
   ],
   "localizations": {
     "development": "en",
@@ -80,7 +80,21 @@
     { "path": "<PROJECT>/../LICENSE" },
     { "path": "<PROJECT>/../README.md" },
     { "path": "<PROJECT>/../thresholds.json" },
-    { "kind": "folder", "path": "FinalTake Lite", "target-membership": [ "FinalTake Lite" ] },
+    {
+      "kind": "folder",
+      "path": "FinalTake Lite",
+      "target-membership": [
+        "FinalTake Lite",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "FinalTake Lite",
+          "exclusions": [
+            "Signing.xcconfig",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "FinalTake LiteTests", "target-membership": [ "FinalTake LiteTests" ] },
     { "kind": "folder", "path": "FinalTake LiteUITests", "target-membership": [ "FinalTake LiteUITests" ] },
     {
