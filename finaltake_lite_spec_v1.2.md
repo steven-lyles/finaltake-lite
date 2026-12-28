@@ -33,7 +33,7 @@ This version is a **public prototype**, not a final product. The real engine is 
 | Minimum iOS | **26.0**. iOS 27 runs on the same iPhones (iPhone 11 and later). Apple Intelligence is not used or required. |
 | UI | SwiftUI, Swift 6 with strict concurrency, `@Observable` view models |
 | Design | Apple [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines); [SF Symbols](https://developer.apple.com/sf-symbols/) for all icons |
-| Appearance | Dark only. **Black** background on Home and Final Take; **`#1c1c1e`** on the About sheet |
+| Appearance | Dark only. **`#1c1c1e`** background on every screen (Home, Final Take and the About sheet) |
 | Units | Points, not pixels. Respect safe areas. Relative layout, no fixed screen widths |
 | Accessibility | An `accessibilityLabel` on every icon-only button, Dynamic Type for all text, 44×44 pt minimum tap targets |
 | Localization | English only, but every user-facing string goes in a String Catalog |

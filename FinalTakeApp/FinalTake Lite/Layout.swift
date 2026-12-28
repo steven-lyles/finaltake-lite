@@ -47,11 +47,10 @@ enum Layout {
   static let aboutFooterWidthFraction: CGFloat = 0.78
 
   // MARK: Colors
-  /// Home and Final Take (spec: "Black background on Home and Final Take").
-  /// The mockups show #252528 instead; see the Milestone 1 summary.
-  static let screenBackground = Color.black
-  /// The About sheet, `#1c1c1e`.
-  static let aboutBackground = Color(red: 28 / 255, green: 28 / 255, blue: 30 / 255)
+  /// The background of every screen, `#1c1c1e`: Home, Final Take and About.
+  static let screenBackground = Color(red: 28 / 255, green: 28 / 255, blue: 30 / 255)
+  /// The About sheet uses the same color as the other screens.
+  static let aboutBackground = screenBackground
   /// Opacity of the black layer behind the generating overlay's progress bar and Cancel button.
   static let overlayDimOpacity: Double = 0.94
   /// Opacity of a disabled `CornerIconButton`, as in `home-no-photos.png`.
