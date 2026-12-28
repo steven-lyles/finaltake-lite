@@ -60,3 +60,13 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# macOS
+.DS_Store
+
+# Sample photo archive (the unzipped photos are committed)
+design/sample-images/AI-Group-shots.zip
+
+# Real test photos and engine output: never commit
+datasets/
+output/

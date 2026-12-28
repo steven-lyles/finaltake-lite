@@ -1,0 +1,24 @@
+{
+  "analysisMaxDimension": 0,
+  "detectionTiles": 3,
+  "eyeClosedRatio": 0.15,
+  "eyeOpenRatio": 0.25,
+  "maxAlignmentError": 0.03,
+  "maxAppearanceDistance": 0,
+  "maxEdgeMismatch": 35,
+  "maxGazeOffset": 0.15,
+  "maxPitchDeg": 20,
+  "maxSwapPoseDeltaDeg": 15,
+  "maxYawDeg": 20,
+  "minFaceQuality": 0.3,
+  "minFaceSizeFraction": 0.35,
+  "minSmileGain": 0.25,
+  "preferSmiles": true,
+  "smileWeight": 0.15,
+  "swap": {
+    "colorMatch": true,
+    "expressionMaskExpand": 0.3,
+    "feather": 0.06,
+    "maskExpand": 0.15
+  }
+}
