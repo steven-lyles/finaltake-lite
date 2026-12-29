@@ -1,10 +1,11 @@
 import FinalTakeCore
 import SwiftUI
 
-/// The app's root view: Home, with the generating overlay and the Final Take screen on top of it.
+/// The app's root view: Home, with the generating overlay on top of it, or the Final Take screen instead of it.
 ///
-/// Home stays in the view tree the whole time, so it keeps its photos and its picker state
-/// when Final Take, an alert or Cancel brings the user back.
+/// The photos live in the view model, so Home shows the same ones when Final Take, an alert or Cancel
+/// brings the user back. Home is removed while Final Take shows: hiding it with a modifier still left
+/// its buttons reachable for VoiceOver and UI tests.
 struct ContentView: View {
   @State private var home: HomeViewModel
 
@@ -15,14 +16,14 @@ struct ContentView: View {
   var body: some View {
     let generation = home.generation
     ZStack {
-      HomeView(viewModel: home)
-        .accessibilityHidden(generation.take != nil)
-      if generation.showsOverlay {
-        GeneratingOverlay(progress: generation.progress, onCancel: generation.cancel)
-          .transition(.opacity)
-      }
       if let take = generation.take {
         finalTake(take, onStartOver: generation.startOver)
+      } else {
+        HomeView(viewModel: home)
+        if generation.showsOverlay {
+          GeneratingOverlay(progress: generation.progress, onCancel: generation.cancel)
+            .transition(.opacity)
+        }
       }
     }
     .alert(
