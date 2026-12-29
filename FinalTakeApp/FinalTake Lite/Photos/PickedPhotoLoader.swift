@@ -33,17 +33,7 @@ nonisolated enum PickedPhotoLoader {
       kCGImageSourceThumbnailMaxPixelSize: SystemPhotoLibrary.thumbnailPixelSize,
     ]
     guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
-    return (UIImage(cgImage: cgImage), captureDate(of: source))
-  }
-
-  /// The EXIF "date taken", read as local time because EXIF stores no time zone.
-  private static func captureDate(of source: CGImageSource) -> Date? {
     let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
-    let exif = properties?[kCGImagePropertyExifDictionary] as? [CFString: Any]
-    guard let text = exif?[kCGImagePropertyExifDateTimeOriginal] as? String else { return nil }
-    let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "en_US_POSIX")
-    formatter.dateFormat = "yyyy:MM:dd HH:mm:ss"
-    return formatter.date(from: text)
+    return (UIImage(cgImage: cgImage), PhotoMetadataReader.captureDate(in: properties))
   }
 }
