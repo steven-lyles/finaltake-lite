@@ -28,7 +28,7 @@ struct PhotoGridView: View {
   }
 }
 
-/// One thumbnail with its remove badge at the lower right, and a star at the upper left if it is the best one.
+/// One thumbnail with its remove badge at the lower right, and a star at the upper right if it is the best one.
 private struct PhotoCell: View {
   let photo: SelectedPhoto
   let side: CGFloat
@@ -46,7 +46,7 @@ private struct PhotoCell: View {
         RemoveBadge(action: onRemove)
           .offset(badgeOffset)
       }
-      .overlay(alignment: .topLeading) {
+      .overlay(alignment: .topTrailing) {
         if isBest {
           BestPhotoBadge().padding(Layout.bestPhotoBadgeInset)
         }

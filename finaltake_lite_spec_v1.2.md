@@ -113,7 +113,7 @@ Final Take has exactly two exits: **Save** and **Start over**. Home keeps the sa
 - **`CircleIconButton`**: SF Symbol in a gray circle (`Color(.systemGray5)`), at least 44 pt. Used for About (`info`) and the About sheet's `checkmark`.
 - **`CornerIconButton`**: white SF Symbol, no background, 44 pt tap target. Used for Reset and all bottom-row buttons. When disabled, it is dimmed as in `home-no-photos.png`.
 - **`RemoveBadge`**: white `xmark` on a blue circle with a white outline. The visible badge is smaller than its 44 pt tap target.
-- **`BestPhotoBadge`**: white `star.fill` on a blue circle with a white outline, the same size as `RemoveBadge`. It only marks a photo and can't be tapped. VoiceOver reads it as "Best photo".
+- **`BestPhotoBadge`**: gold `star.fill` on a blue circle with a white outline, the same size as `RemoveBadge`. It only marks a photo and can't be tapped. VoiceOver reads it as "Best photo".
 - **`Layout`**: one enum for all margins, spacing and sizes. Start from 32 pt side margins and 14 pt grid spacing, measured from the mockup (Proposed).
 
 ---
@@ -159,7 +159,7 @@ This keeps unrelated photos out of the set. It doesn't apply to photos the user 
 | 7–10 | 3 (a last row that isn't full is centered) |
 
 - Each cell has a `RemoveBadge` at its lower right. It removes the photo from the set, never from the library.
-- After an `alreadyBest` result, the photo the engine picked carries a `BestPhotoBadge` at its upper left. The mark disappears when the user removes, adds or clears photos, or taps Generate again.
+- After an `alreadyBest` result, the photo the engine picked carries a `BestPhotoBadge` at its upper right. The mark disappears when the user removes, adds or clears photos, or taps Generate again.
 - **No photos:** two empty outlined squares and "Add at least 2 photos", as in `home-no-photos.png`. Reset and Generate are disabled.
 - **One photo:** show it with the same hint. Generate is disabled and Reset is enabled.
 - **Reset** clears the set at once, without a prompt.
