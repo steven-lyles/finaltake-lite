@@ -3,7 +3,7 @@ import SwiftUI
 /// App icon, name and version.
 struct AboutAppBlock: View {
   let screenWidth: CGFloat
-
+  
   var body: some View {
     VStack(spacing: 10) {
       Image("AboutIcon")
@@ -24,7 +24,7 @@ struct AboutAppBlock: View {
 /// "Built in the… Ōkami Forge", its footer artwork and the venture line.
 struct AboutCreditsBlock: View {
   let screenWidth: CGFloat
-
+  
   var body: some View {
     VStack(spacing: 10) {
       Text("Built in the…")
