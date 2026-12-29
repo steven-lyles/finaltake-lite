@@ -37,6 +37,11 @@ final class FakePhotoLibrary: PhotoLibraryProviding, @unchecked Sendable {
 
   func thumbnail(for id: String) async -> UIImage? { UIImage() }
 
+  /// File data by photo identifier, for tests that load full-size photos.
+  var dataByID: [String: Data] = [:]
+
+  func imageData(for id: String) async -> Data? { dataByID[id] }
+
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String> {
     Set(ids).intersection(photos.map(\.id))
   }

@@ -46,6 +46,20 @@ nonisolated struct SystemPhotoLibrary: PhotoLibraryProviding {
     }
   }
 
+  func imageData(for id: String) async -> Data? {
+    guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return nil }
+    let options = PHImageRequestOptions()
+    options.version = .current
+    options.deliveryMode = .highQualityFormat
+    // Photos stored in iCloud are downloaded first.
+    options.isNetworkAccessAllowed = true
+    return await withCheckedContinuation { continuation in
+      PHImageManager.default().requestImageDataAndOrientation(for: asset, options: options) { data, _, _, _ in
+        continuation.resume(returning: data)
+      }
+    }
+  }
+
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String> {
     let result = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
     return Set(result.objects(at: IndexSet(0..<result.count)).map(\.localIdentifier))

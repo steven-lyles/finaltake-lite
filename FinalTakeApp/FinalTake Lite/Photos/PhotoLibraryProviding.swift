@@ -32,6 +32,10 @@ nonisolated protocol PhotoLibraryProviding: Sendable {
   /// A small version of the photo for the grid, or nil if it can't be loaded.
   func thumbnail(for id: String) async -> UIImage?
 
+  /// The file data of the photo's current version (edits included), for the engine. May download the photo
+  /// from iCloud. Nil if it can't be loaded.
+  func imageData(for id: String) async -> Data?
+
   /// The identifiers from `ids` that still exist in the library.
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String>
 }

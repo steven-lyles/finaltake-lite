@@ -17,7 +17,8 @@ nonisolated enum PickedPhotoLoader {
       photos.append(SelectedPhoto(
         id: item.itemIdentifier ?? UUID().uuidString,
         thumbnail: decoded.thumbnail,
-        captureDate: decoded.captureDate
+        captureDate: decoded.captureDate,
+        source: .picked(item)
       ))
     }
     return photos

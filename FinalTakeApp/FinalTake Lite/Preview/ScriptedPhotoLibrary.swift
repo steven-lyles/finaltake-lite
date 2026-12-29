@@ -21,6 +21,10 @@ nonisolated struct ScriptedPhotoLibrary: PhotoLibraryProviding {
     photos.first { $0.id == id }?.thumbnail
   }
 
+  func imageData(for id: String) async -> Data? {
+    photos.first { $0.id == id }?.thumbnail.jpegData(compressionQuality: 0.95)
+  }
+
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String> {
     Set(ids).intersection(photos.map(\.id))
   }
