@@ -100,7 +100,7 @@ All settings live in `thresholds.json` (the app's **Save** / **Reload**; the com
 | `smileWeight` | Smile weight | 0.15 | Share of the face score given to smiling; never affects "acceptable" |
 | `maxSwapPoseDeltaDeg` | Max pose difference | 15 | Largest yaw/pitch/roll difference between a donor face and the face it replaces |
 | `maxAlignmentError` | Max alignment error | 0.03 | Judge: largest landmark misfit after alignment (fraction of face height) |
-| `maxEdgeMismatch` | Max edge mismatch | 35 | Judge: largest color difference (0–255) along the feathered edge |
+| `maxEdgeMismatch` | Max edge mismatch | 40 | Judge: largest color difference (0–255) along the feathered edge |
 | `preferSmiles` | Prefer smiles | true | After fixes, also swap in a person's clearly better smile (judged like any swap) |
 | `minSmileGain` | Min smile gain | 0.25 | How much more smiling (0–1) a donor must be for a smile upgrade; also the threshold for an "expression change" |
 | `maxAppearanceDistance` | (none) | 0 (off) | Largest raw feature-print distance at which two faces can be the same person; calibrate on real photos |

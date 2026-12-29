@@ -55,7 +55,7 @@ Run this off the main thread: a 4-photo session takes about 1–2 s on an M2 Mac
 - **Smile upgrades** (`preferSmiles`): after fixes, acceptable faces can be replaced by a clearly better smile (`minSmileGain`). Every upgrade goes through the judge; `SwapRecord.kind` is `"smile"` and the summary note says "Used a better smile for P2".
 - **User-facing setting, recommended:** one toggle, "Prefer smiling photos", that sets both `preferSmiles` and `smileWeight` (off = `false` and `0`, i.e. no smile preference). Default on is reasonable for a US launch; let users change it rather than guessing from region. A third option, "prefer neutral expressions", would be a negative `smileWeight`.
 - **Expression-aware swaps:** alignment uses brows, eyes and nose only. When the smile changes clearly (`minSmileGain`), the builder sets `swap.maskExpand = expressionMaskExpand` and `swap.includeChin = true`, so cheeks and chin travel with the mouth. Same-expression swaps keep the tight mask.
-- **Judge limits** to tune on real photos: `maxEdgeMismatch` 35 (clean swaps measured 7–34 so far), `maxAlignmentError` 0.03.
+- **Judge limits** to tune on real photos: `maxEdgeMismatch` 40 (clean swaps measured 7–35 so far; it was 35 until a smile swap measured 35.1 on an iPhone and was rejected), `maxAlignmentError` 0.03.
 - The full settings table and the decisions log are in `ENGINE.md`.
 
 ## Integrating

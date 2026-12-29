@@ -5,7 +5,7 @@
   "eyeOpenRatio": 0.25,
   "maxAlignmentError": 0.03,
   "maxAppearanceDistance": 0,
-  "maxEdgeMismatch": 35,
+  "maxEdgeMismatch": 40,
   "maxGazeOffset": 0.15,
   "maxPitchDeg": 20,
   "maxSwapPoseDeltaDeg": 15,

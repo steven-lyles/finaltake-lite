@@ -29,7 +29,7 @@ public struct Thresholds: Codable, Equatable, Sendable {
     /// Judge: largest alignment error (fraction of face height) accepted for a swap.
     public var maxAlignmentError: Double = 0.03
     /// Judge: largest edge mismatch (mean color difference, 0-255, along the feathered edge) accepted for a swap.
-    public var maxEdgeMismatch: Double = 35
+    public var maxEdgeMismatch: Double = 40
     /// Share of the face score given to smiling (0 = ignore smiles). Smiling never makes a face unacceptable.
     public var smileWeight: Double = 0.15
     /// After fixing defects, also swap in a person's clearly better smile from another photo (judged like any swap).

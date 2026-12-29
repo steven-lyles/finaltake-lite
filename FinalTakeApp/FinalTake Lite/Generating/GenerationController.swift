@@ -88,13 +88,27 @@ final class GenerationController {
     case .success(let output):
       let distances = output.matchDistances.map { String(format: "%.3f", $0) }.joined(separator: ", ")
       log.debug("""
-        outcome=\(String(describing: output.outcome)) improved=\(output.improvedFaceCount) \
-        unimproved=\(output.unimprovedFaceCount) missing=\(output.missingPersonCount) \
-        matchDistances=[\(distances)]
+        outcome=\(String(describing: output.outcome)) base=\(output.baseImageID) \
+        improved=\(output.improvedFaceCount) unimproved=\(output.unimprovedFaceCount) \
+        missing=\(output.missingPersonCount) matchDistances=[\(distances)]
         """)
+      logSwapAttempts(of: output, to: log)
     case .failure(let error):
       log.debug("failed: \(String(describing: error))")
     }
     #endif
+  }
+
+  /// Every swap the engine tried and every person it could not fix, so a surprising result can be explained.
+  private func logSwapAttempts(of output: FinalTakeOutput, to log: Logger) {
+    for attempt in output.details?.attempts ?? [] {
+      log.debug("""
+        \(attempt.kind) \(attempt.label) from photo \(attempt.sourcePhotoID): accepted=\(attempt.accepted) \
+        align=\(attempt.alignmentError) edge=\(attempt.edgeMismatch) note=\(attempt.note)
+        """)
+    }
+    for person in output.details?.unfixed ?? [] {
+      log.debug("unfixed \(person.label): \(person.reason)")
+    }
   }
 }

@@ -313,8 +313,8 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 **M3. Generation.** Loading, progress, cancel, outcomes, and moving to and from Final Take.
 - [x] Every row of the outcomes table has a unit test.
 - [x] The Generate, Cancel and Start Over UI tests pass on an iPhone.
-- [ ] A real set of 6 photos works on an iPhone, and Cancel returns to Home.
-- [ ] The screen stays responsive during generation.
+- [x] A real set of 6 photos works on an iPhone, and Cancel returns to Home.
+- [x] The screen stays responsive during generation.
 
 **M4. Saving.**
 - [ ] The new photo appears in Photos with the base photo's date and location, and no original has changed.

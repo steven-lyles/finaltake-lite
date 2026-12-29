@@ -85,7 +85,7 @@ final class SmileTests: XCTestCase {
         let t = try JSONDecoder().decode(Thresholds.self, from: Data(#"{"preferSmiles": false}"#.utf8))
         XCTAssertFalse(t.preferSmiles)
         XCTAssertEqual(t.minSmileGain, Thresholds().minSmileGain)
-        XCTAssertEqual(t.maxEdgeMismatch, 35)
+        XCTAssertEqual(t.maxEdgeMismatch, 40)
     }
 }
 
