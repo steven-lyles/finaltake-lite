@@ -361,6 +361,102 @@
           }
         }
       }
+    },
+    "Good news: everyone already looks their best in one of these photos. There's nothing to fix.": {
+      "comment": "Alert when the base photo already has everyone at their best.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good news: everyone already looks their best in one of these photos. There's nothing to fix."
+          }
+        }
+      }
+    },
+    "We couldn't improve these photos. Try a few more shots taken close together.": {
+      "comment": "Alert when faces needed work but none could be replaced.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't improve these photos. Try a few more shots taken close together."
+          }
+        }
+      }
+    },
+    "Add at least %lld photos to create a Final Take.": {
+      "comment": "Alert when too few photos were given. The number is the engine's minimum.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add at least %lld photos to create a Final Take."
+          }
+        }
+      }
+    },
+    "Use up to %lld photos.": {
+      "comment": "Alert when too many photos were given. The number is the engine's maximum.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use up to %lld photos."
+          }
+        }
+      }
+    },
+    "We couldn't find any faces in these photos.": {
+      "comment": "Alert when no faces were detected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't find any faces in these photos."
+          }
+        }
+      }
+    },
+    "These don't look like photos of the same group. Try photos taken together.": {
+      "comment": "Alert when the photos do not show the same group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These don't look like photos of the same group. Try photos taken together."
+          }
+        }
+      }
+    },
+    "One of your photos couldn't be loaded. Check your connection or remove it, then try again.": {
+      "comment": "Alert when a photo could not be loaded, for example from iCloud.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One of your photos couldn't be loaded. Check your connection or remove it, then try again."
+          }
+        }
+      }
+    },
+    "Something went wrong creating your Final Take. Please try again.": {
+      "comment": "Alert for an unexpected engine failure. The details go to the debug log.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong creating your Final Take. Please try again."
+          }
+        }
+      }
     }
   }
 }
