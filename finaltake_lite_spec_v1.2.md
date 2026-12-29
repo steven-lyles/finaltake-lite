@@ -296,7 +296,7 @@ If the two ranges overlap too much to separate, stop and report it. The engine w
 
 Put the photo library behind a protocol so tests can replace it. Don't do that for the engine.
 
-**Scripted photo library (debug builds only).** UI tests must not depend on the Simulator's library or on the permission prompt, so debug builds read launch arguments: `-seedSamplePhotos` makes the library hold the six sample photos, and `-fakePhotoAccess full|limited|denied` sets the access level (default `full`). With neither, the app uses the real library. Release builds ignore both.
+**Scripted photo library (debug builds only).** UI tests must not depend on the Simulator's library or on the permission prompt, so debug builds read launch arguments: `-seedSamplePhotos` makes the library hold the six sample photos, and `-fakePhotoAccess full|limited|denied` sets the access level (default `full`). With neither, the app uses the real library. `-savedMessageSeconds N` keeps "Saved to Photos" on screen for N seconds instead of 2, because UI tests look for it only about once a second. Release builds ignore all three.
 
 **Picker UI tests** use the real system picker, which shows the Simulator's own library. They need at least 4 photos there and are skipped otherwise (see Sample images for `simctl addmedia`).
 

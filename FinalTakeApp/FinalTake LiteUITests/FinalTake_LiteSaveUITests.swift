@@ -17,7 +17,8 @@ final class FinalTake_LiteSaveUITests: XCTestCase {
   @MainActor
   private func launchWithSamplePhotos() -> XCUIApplication {
     let app = XCUIApplication()
-    app.launchArguments += ["-seedSamplePhotos", "-fakePhotoAccess", "full"]
+    // The message normally stays for 2 seconds, which can pass between two looks of the test.
+    app.launchArguments += ["-seedSamplePhotos", "-fakePhotoAccess", "full", "-savedMessageSeconds", "6"]
     app.launch()
     return app
   }

@@ -7,7 +7,18 @@ import UIKit
 @Observable
 final class SaveController {
   /// How long "Saved to Photos" stays on screen.
-  static let savedMessageDuration: Duration = .seconds(2)
+  static var savedMessageDuration: Duration {
+    #if DEBUG
+    // UI tests look for the message about once a second, so a 2 second message can pass between two looks.
+    // `-savedMessageSeconds 6` keeps it on screen longer. Release builds ignore the argument.
+    let arguments = ProcessInfo.processInfo.arguments
+    if let index = arguments.firstIndex(of: "-savedMessageSeconds"), index + 1 < arguments.count,
+       let seconds = Double(arguments[index + 1]), seconds > 0 {
+      return .seconds(seconds)
+    }
+    #endif
+    return .seconds(2)
+  }
 
   /// True while saving: both buttons on Final Take are disabled.
   private(set) var isSaving = false
