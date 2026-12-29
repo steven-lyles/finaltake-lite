@@ -29,7 +29,7 @@ This version is a **public prototype**, not a final product. The real engine is 
 
 | Item | Requirement |
 |---|---|
-| Platform | iPhone only, portrait only |
+| Platform | iPhone only, portrait only. The foldable iPhone Duo is not supported in Lite. |
 | Minimum iOS | **26.0**. iOS 27 runs on the same iPhones (iPhone 11 and later). Apple Intelligence is not used or required. |
 | UI | SwiftUI, Swift 6 with strict concurrency, `@Observable` view models |
 | Design | Apple [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines); [SF Symbols](https://developer.apple.com/sf-symbols/) for all icons |
@@ -329,7 +329,7 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - [ ] The accessibility checks pass.
 - [ ] Final app icon, privacy policy URL and App Privacy answers are ready.
 - [ ] A privacy manifest is included if `@AppStorage` is used.
-- [ ] The iPhone Duo layout is settled.
+- [ ] The iPhone Duo is left out of the supported devices. Find out in M6 how Xcode and App Store Connect let a release exclude it, and write the setting down here.
 
 **Speed goal:** a few seconds for about 6 photos on a recent iPhone. This is a goal, not a limit. Measure first, then tune; detection takes the most time.
 
@@ -337,8 +337,7 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 ## Open questions
 
 1. **Email signup** for news about FinalTake Pro and Compositor: undecided. The App Privacy answer "no data collected" holds only without it.
-2. **iPhone Duo:** layout undecided; needed before launch.
-3. **Final sizes:** title size, margins and spacing after visual refinement.
+2. **Final sizes:** title size, margins and spacing after visual refinement.
 
 ---
 ## Changes from v1
@@ -352,3 +351,4 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - Results are limited to about 12 MP.
 - Added the app flow, testing, calibration, milestones and acceptance criteria. Project rules moved here from `CLAUDE.md`.
 - Settled during Milestone 2: what "Choose More" does, how long the limited notice stays dismissed, when the deleted-photo check applies, where picked photos get their date, and the debug launch arguments for UI tests.
+- The iPhone Duo is dropped from Lite, so its layout is no longer an open question. Lite supports iPhones in portrait only.
