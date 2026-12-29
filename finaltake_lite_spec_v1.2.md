@@ -82,7 +82,7 @@ The flowchart's source, for people only, is [App Usage Flow in Lucid](https://lu
 - Load them in the Simulator with `scripts/load-sample-photos.sh` (it wraps `xcrun simctl addmedia`; the README has the steps). Without them the photo picker UI tests skip.
 - `final-take.jpeg` is for SwiftUI previews of the Final Take screen and for the save test. The running app never shows it.
 - They may be used as an engine **smoke test** (does it run and return a result?). They don't show real quality, speed or memory use: they are 1 MP, and iPhone photos are 12 to 48 MP.
-- Never ship them in the release app. Keep them in the test target or in debug-only resources.
+- Never ship them in the release app. Keep them in the test target or in debug-only resources. The six group photos are debug-only resources of the app target (`EXCLUDED_SOURCE_FILE_NAMES[config=Release]`), so the scripted library works on a real iPhone. `scripts/check-release-has-no-photos.sh` checks that a Release build has none.
 - `final-take.jpeg` has no metadata on purpose, so the save test can prove the date and location were copied from the base photo.
 
 ---
