@@ -16,6 +16,10 @@ final class GenerationController {
   private(set) var alertMessage: String?
   /// The running work. After Cancel it stays until the engine has actually stopped.
   private var task: Task<Void, Never>?
+  #if DEBUG
+  /// Speed and memory of the current run, logged when it ends (Milestone 5).
+  @ObservationIgnored private var measurement: RunMeasurement?
+  #endif
 
   /// True from Generate until the work has stopped, even after Cancel hid the overlay.
   var isBusy: Bool { task != nil }
@@ -25,6 +29,9 @@ final class GenerationController {
     guard task == nil else { return }
     progress = 0
     showsOverlay = true
+    #if DEBUG
+    measurement = RunMeasurement(photoCount: photos.count)
+    #endif
     // Keep the screen on: generation can take a while without the user touching anything.
     UIApplication.shared.isIdleTimerDisabled = true
     let report: @Sendable (Double) -> Void = { [weak self] value in
@@ -84,6 +91,8 @@ final class GenerationController {
   private func logDebugDetails(of result: Result<FinalTakeOutput, FinalTakeError>) {
     #if DEBUG
     let log = Logger(subsystem: "FinalTakeLite", category: "generation")
+    if let summary = measurement?.summary() { log.debug("run \(summary)") }
+    measurement = nil
     switch result {
     case .success(let output):
       let distances = output.matchDistances.map { String(format: "%.3f", $0) }.joined(separator: ", ")
