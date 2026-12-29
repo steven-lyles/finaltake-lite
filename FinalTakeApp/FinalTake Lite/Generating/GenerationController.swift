@@ -14,6 +14,8 @@ final class GenerationController {
   private(set) var take: FinalTakeOutput?
   /// The text of the alert to show, if any.
   private(set) var alertMessage: String?
+  /// The photo Home marks with a star after an "already best" result.
+  private(set) var bestPhotoID: String?
   /// The running work. After Cancel it stays until the engine has actually stopped.
   private var task: Task<Void, Never>?
   #if DEBUG
@@ -28,6 +30,7 @@ final class GenerationController {
   func start(photos: [SelectedPhoto], library: any PhotoLibraryProviding) {
     guard task == nil else { return }
     progress = 0
+    bestPhotoID = nil
     showsOverlay = true
     #if DEBUG
     measurement = RunMeasurement(photoCount: photos.count)
@@ -54,6 +57,11 @@ final class GenerationController {
     alertMessage = nil
   }
 
+  /// Removes the star, because the set of photos has changed.
+  func clearBestPhotoMark() {
+    bestPhotoID = nil
+  }
+
   /// Start over on Final Take: the image is discarded and Home shows the same photos.
   func startOver() {
     take = nil
@@ -74,12 +82,18 @@ final class GenerationController {
     logDebugDetails(of: result)
     // The user cancelled: whatever the engine returned is not wanted.
     guard showsOverlay else { return }
+    show(result)
+  }
+
+  /// Hides the overlay and shows what the result calls for.
+  func show(_ result: Result<FinalTakeOutput, FinalTakeError>) {
     showsOverlay = false
     switch GenerationOutcome.resolve(result) {
     case .showFinalTake:
       if case .success(let output) = result { take = output }
-    case .showAlert(let message):
+    case .showAlert(let message, let markedPhotoID):
       alertMessage = message
+      bestPhotoID = markedPhotoID
     case .returnHome:
       break
     }

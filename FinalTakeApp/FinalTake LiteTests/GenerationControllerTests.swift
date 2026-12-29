@@ -1,3 +1,5 @@
+import CoreGraphics
+import FinalTakeCore
 import Foundation
 import Testing
 import UIKit
@@ -81,6 +83,41 @@ struct GenerationControllerTests {
     #expect(!controller.isBusy)
     // The second photo is never requested: the run stopped before it.
     #expect(library.requestedIDs == ["a"])
+  }
+
+  @Test func anAlreadyBestResultMarksTheBestPhotoUntilTheSetChanges() async {
+    let model = HomeViewModel(photos: twoPhotos, library: FakePhotoLibrary())
+    model.generation.show(.success(alreadyBestOutput(base: "b")))
+    #expect(model.generation.bestPhotoID == "b")
+    #expect(model.generation.alertMessage?.contains("marked with a star") == true)
+    model.remove(twoPhotos[0])
+    #expect(model.generation.bestPhotoID == nil)
+  }
+
+  @Test func addingOrClearingPhotosRemovesTheMark() {
+    let model = HomeViewModel(photos: twoPhotos, library: FakePhotoLibrary())
+    model.generation.show(.success(alreadyBestOutput(base: "a")))
+    model.addPickedPhotos([PhotoFixtures.selectedPhoto("c", at: 40)])
+    #expect(model.generation.bestPhotoID == nil)
+    model.generation.show(.success(alreadyBestOutput(base: "a")))
+    model.reset()
+    #expect(model.generation.bestPhotoID == nil)
+  }
+
+  @Test func otherAlertsMarkNoPhoto() {
+    let controller = GenerationController()
+    controller.show(.success(alreadyBestOutput(base: "a")))
+    controller.show(.failure(.noFacesDetected))
+    #expect(controller.bestPhotoID == nil)
+  }
+
+  /// A 1 x 1 pixel result: only the outcome and the base photo matter here.
+  private func alreadyBestOutput(base: String) -> FinalTakeOutput {
+    let context = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 0,
+                            space: CGColorSpaceCreateDeviceRGB(),
+                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+    return FinalTakeOutput(image: context!.makeImage()!, baseImageID: base, outcome: .alreadyBest,
+                           improvedFaceCount: 0, unimprovedFaceCount: 0)
   }
 
   @Test func theScreenStaysAwakeOnlyWhileRunning() async {

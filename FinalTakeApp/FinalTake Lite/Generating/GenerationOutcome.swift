@@ -5,8 +5,9 @@ import Foundation
 nonisolated enum GenerationOutcome: Equatable {
   /// The photo was improved: open Final Take.
   case showFinalTake
-  /// Show this text in an alert with one OK button. Home keeps its photos.
-  case showAlert(String)
+  /// Show this text in an alert with one OK button. Home keeps its photos. `markingPhoto` is the id of a photo
+  /// Home marks as the best one, if the alert is about it.
+  case showAlert(String, markingPhoto: String? = nil)
   /// Go back to Home without an alert.
   case returnHome
 
@@ -15,18 +16,22 @@ nonisolated enum GenerationOutcome: Equatable {
   static func resolve(_ result: Result<FinalTakeOutput, FinalTakeError>) -> GenerationOutcome {
     switch result {
     case .success(let output):
-      return resolve(output.outcome)
+      return resolve(output)
     case .failure(let error):
       return resolve(error)
     }
   }
 
-  private static func resolve(_ outcome: FinalTakeOutput.Outcome) -> GenerationOutcome {
-    switch outcome {
+  private static func resolve(_ output: FinalTakeOutput) -> GenerationOutcome {
+    switch output.outcome {
     case .improved:
       return .showFinalTake
     case .alreadyBest:
-      return .showAlert(String(localized: "Good news: everyone already looks their best in one of these photos. There's nothing to fix."))
+      // The alert points at the photo Home marks with a star.
+      return .showAlert(
+        String(localized: "Good news: everyone already looks their best in one of these photos. It's marked with a star. There's nothing to fix."),
+        markingPhoto: output.baseImageID
+      )
     case .couldNotImprove:
       return .showAlert(String(localized: "We couldn't improve these photos. Try a few more shots taken close together."))
     }

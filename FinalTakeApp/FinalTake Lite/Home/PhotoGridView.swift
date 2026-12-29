@@ -4,6 +4,8 @@ import SwiftUI
 struct PhotoGridView: View {
   let photos: [SelectedPhoto]
   let containerWidth: CGFloat
+  /// The photo marked with a star after an "already best" result, if any.
+  var bestPhotoID: String?
   let onRemove: (SelectedPhoto) -> Void
 
   private var columnCount: Int { HomeGridLayout.columnCount(forPhotoCount: photos.count) }
@@ -17,7 +19,7 @@ struct PhotoGridView: View {
       ForEach(HomeGridLayout.rows(of: photos, columnCount: columnCount), id: \.first?.id) { row in
         HStack(spacing: spacing) {
           ForEach(row) { photo in
-            PhotoCell(photo: photo, side: side) { onRemove(photo) }
+            PhotoCell(photo: photo, side: side, isBest: photo.id == bestPhotoID) { onRemove(photo) }
           }
         }
       }
@@ -26,10 +28,11 @@ struct PhotoGridView: View {
   }
 }
 
-/// One thumbnail with its remove badge at the lower right.
+/// One thumbnail with its remove badge at the lower right, and a star at the upper left if it is the best one.
 private struct PhotoCell: View {
   let photo: SelectedPhoto
   let side: CGFloat
+  let isBest: Bool
   let onRemove: () -> Void
 
   var body: some View {
@@ -42,6 +45,11 @@ private struct PhotoCell: View {
       .overlay(alignment: .bottomTrailing) {
         RemoveBadge(action: onRemove)
           .offset(badgeOffset)
+      }
+      .overlay(alignment: .topLeading) {
+        if isBest {
+          BestPhotoBadge().padding(Layout.bestPhotoBadgeInset)
+        }
       }
   }
 

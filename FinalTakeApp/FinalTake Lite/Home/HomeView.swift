@@ -56,7 +56,11 @@ struct HomeView: View {
           if viewModel.photos.isEmpty {
             EmptyPhotosView(containerWidth: proxy.size.width)
           } else {
-            PhotoGridView(photos: viewModel.photos, containerWidth: proxy.size.width) {
+            PhotoGridView(
+              photos: viewModel.photos,
+              containerWidth: proxy.size.width,
+              bestPhotoID: viewModel.generation.bestPhotoID
+            ) {
               viewModel.remove($0)
             }
           }

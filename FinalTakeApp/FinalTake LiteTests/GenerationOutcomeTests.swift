@@ -20,8 +20,9 @@ struct GenerationOutcomeTests {
   }
 
   @Test func alreadyBestShowsAnAlert() {
-    let expected = "Good news: everyone already looks their best in one of these photos. There's nothing to fix."
-    #expect(GenerationOutcome.resolve(.success(output(.alreadyBest))) == .showAlert(expected))
+    let expected = "Good news: everyone already looks their best in one of these photos. It's marked with a star. There's nothing to fix."
+    // The alert names the engine's base photo, so Home can mark it with a star.
+    #expect(GenerationOutcome.resolve(.success(output(.alreadyBest))) == .showAlert(expected, markingPhoto: "base"))
   }
 
   @Test func couldNotImproveShowsAnAlert() {

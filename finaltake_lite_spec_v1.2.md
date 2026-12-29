@@ -113,6 +113,7 @@ Final Take has exactly two exits: **Save** and **Start over**. Home keeps the sa
 - **`CircleIconButton`**: SF Symbol in a gray circle (`Color(.systemGray5)`), at least 44 pt. Used for About (`info`) and the About sheet's `checkmark`.
 - **`CornerIconButton`**: white SF Symbol, no background, 44 pt tap target. Used for Reset and all bottom-row buttons. When disabled, it is dimmed as in `home-no-photos.png`.
 - **`RemoveBadge`**: white `xmark` on a blue circle with a white outline. The visible badge is smaller than its 44 pt tap target.
+- **`BestPhotoBadge`**: white `star.fill` on a blue circle with a white outline, the same size as `RemoveBadge`. It only marks a photo and can't be tapped. VoiceOver reads it as "Best photo".
 - **`Layout`**: one enum for all margins, spacing and sizes. Start from 32 pt side margins and 14 pt grid spacing, measured from the mockup (Proposed).
 
 ---
@@ -158,6 +159,7 @@ This keeps unrelated photos out of the set. It doesn't apply to photos the user 
 | 7–10 | 3 (a last row that isn't full is centered) |
 
 - Each cell has a `RemoveBadge` at its lower right. It removes the photo from the set, never from the library.
+- After an `alreadyBest` result, the photo the engine picked carries a `BestPhotoBadge` at its upper left. The mark disappears when the user removes, adds or clears photos, or taps Generate again.
 - **No photos:** two empty outlined squares and "Add at least 2 photos", as in `home-no-photos.png`. Reset and Generate are disabled.
 - **One photo:** show it with the same hint. Generate is disabled and Reset is enabled.
 - **Reset** clears the set at once, without a prompt.
@@ -242,7 +244,7 @@ public struct FinalTakeEngine: Sendable {
 | Result | What the app does |
 |---|---|
 | `improved` | Opens Final Take |
-| `alreadyBest` | Alert: "Good news: everyone already looks their best in one of these photos. There's nothing to fix." |
+| `alreadyBest` | Alert: "Good news: everyone already looks their best in one of these photos. It's marked with a star. There's nothing to fix." Home marks the photo the engine picked (`baseImageID`) with a `BestPhotoBadge` |
 | `couldNotImprove` | Alert: "We couldn't improve these photos. Try a few more shots taken close together." |
 | `notEnoughImages` | Alert: "Add at least 2 photos to create a Final Take." |
 | `tooManyImages` | Alert: "Use up to 10 photos." |
@@ -346,7 +348,7 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - Removed leftovers from Pro: Share, Settings, Help, main menu, social apps.
 - Mockups now decide the background color, photo order and About layout.
 - Auto-load groups photos by time. Partial results get a line of text.
-- "Use This Photo" was removed from the "already best" alert: without a Share screen, it could only save a second copy of a photo the user already has.
+- "Use This Photo" was removed from the "already best" alert: without a Share screen, it could only save a second copy of a photo the user already has. Found on a device in Milestone 5: the alert didn't say which photo was the best one, so Home now marks it with a star.
 - Choosing photos only adds to the set, and Start over goes straight to Home. Both prompts ("Replace or Add" and "Save your Final Take?") are gone.
 - Results are limited to about 12 MP.
 - Added the app flow, testing, calibration, milestones and acceptance criteria. Project rules moved here from `CLAUDE.md`.

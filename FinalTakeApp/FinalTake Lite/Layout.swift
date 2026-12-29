@@ -28,6 +28,8 @@ enum Layout {
   static let removeBadgeDiameter: CGFloat = 28
   /// Distance from a photo's lower right corner to the badge's center.
   static let removeBadgeInset = CGSize(width: 24, height: 22)
+  /// Distance from a photo's upper left corner to the edge of the `BestPhotoBadge`.
+  static let bestPhotoBadgeInset: CGFloat = 8
   static let photoCornerRadius: CGFloat = 3
 
   // MARK: Rows

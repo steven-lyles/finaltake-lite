@@ -61,6 +61,18 @@
         }
       }
     },
+    "Best photo" : {
+      "comment" : "VoiceOver label of the star on the photo that already has everyone at their best.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best photo"
+          }
+        }
+      }
+    },
     "Add at least 2 photos" : {
       "comment" : "Hint on Home while fewer than 2 photos are selected.",
       "extractionState" : "manual",
@@ -229,14 +241,14 @@
         }
       }
     },
-    "Good news: everyone already looks their best in one of these photos. There's nothing to fix." : {
-      "comment" : "Alert when the base photo already has everyone at their best.",
+    "Good news: everyone already looks their best in one of these photos. It's marked with a star. There's nothing to fix." : {
+      "comment" : "Alert when the base photo already has everyone at their best. Home marks that photo with a star.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Good news: everyone already looks their best in one of these photos. There's nothing to fix."
+            "value" : "Good news: everyone already looks their best in one of these photos. It's marked with a star. There's nothing to fix."
           }
         }
       }

@@ -58,12 +58,14 @@ final class HomeViewModel {
   func remove(_ photo: SelectedPhoto) {
     photos.removeAll { $0.id == photo.id }
     userChangedSet = true
+    generation.clearBestPhotoMark()
   }
 
   /// Clears the set at once, without a prompt.
   func reset() {
     photos.removeAll()
     userChangedSet = true
+    generation.clearBestPhotoMark()
   }
 
   func dismissLimitedNotice() {
@@ -103,6 +105,7 @@ extension HomeViewModel {
   func addPickedPhotos(_ picked: [SelectedPhoto]) {
     photos = PhotoSetRules.adding(picked, to: photos)
     userChangedSet = true
+    generation.clearBestPhotoMark()
   }
 
   private func autoLoad() async {
