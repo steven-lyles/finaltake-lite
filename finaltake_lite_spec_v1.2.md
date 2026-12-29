@@ -22,6 +22,8 @@ This version is a **public prototype**, not a final product. The real engine is 
 
 **Known limit:** a face that is hidden or partly blocked is not specifically detected or repaired. Don't promise it in app text or in the App Store description.
 
+**Known limit until E1 is done:** photos of different groups may be combined, because the engine can still match strangers (see [Calibration](#calibration-engine-effort-e1-required-before-any-release)). This is for developers and testers, not for app text or the App Store description.
+
 ---
 ## Project
 
@@ -265,16 +267,18 @@ Every alert has one **OK** button that returns to Home with the photos unchanged
 - If the picker removed the location, save without one.
 - Ask for add-only access on the first save if the app doesn't already have library access.
 
-### Calibration: required before any release
+### Calibration: engine effort E1, required before any release
+
+**This is a separate engine effort, not part of the Lite app milestones.** It is owned by the engine developer. Before starting, read `HANDOFF.md`, section "Calibration findings from Lite Milestone 5": it has the measurements taken so far, what they suggest, and how to repeat them. The app already logs what is needed in debug builds.
 
 The engine can currently mistake strangers for the same person, because its absolute limit, `Thresholds.maxAppearanceDistance`, is **off (0)**. Auto-load reduces the risk, but photos chosen by hand can still trigger it. The limit can't be guessed; it has to be measured:
 
-1. In debug builds, log `matchDistances` after each run.
+1. In debug builds, log `matchDistances` after each run. (Done: the app also logs one line per person, with the photos they were found in and each distance.)
 2. On a real iPhone, run at least 10 sets of the same group and at least 10 sets that mix different people. Use photos of people who agreed to it, and keep them out of the repo.
 3. Choose a limit between the two ranges, and set it as the default in `Thresholds.swift` and in `thresholds.json`.
 4. Run both sets again: no stranger is matched, and real groups still work.
 
-If the two ranges overlap too much to separate, stop and report it. The engine would then need a different way to compare faces.
+If the two ranges overlap too much to separate, stop and report it. The engine would then need a different way to compare faces. The Milestone 5 measurements show such an overlap with the current method (one distance from each face to the person's first face), so expect to need a different comparison. `HANDOFF.md` suggests one.
 
 ---
 ## Testing
@@ -323,9 +327,9 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - [x] The Save UI test passes on an iPhone.
 - [x] A refused permission keeps the user on Final Take with an explanation.
 
-**M5. Calibration and device testing.**
-- [ ] `maxAppearanceDistance` is set from measurements, and mixed-people sets are refused.
-- [ ] 10 photos finish on the oldest available iPhone without the app being ended. Speed and peak memory are written down.
+**M5. Device testing.**
+- [x] 10 photos finish on the oldest available iPhone (an iPhone Air) without the app being ended. Speed and peak memory are written down under Speed goal.
+- Calibration moved to E1 below. M5 found the engine problem; fixing it is not part of the Lite app milestones.
 
 **M6. Release preparation.**
 - [ ] The accessibility checks pass.
@@ -333,7 +337,21 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - [ ] A privacy manifest is included if `@AppStorage` is used.
 - [ ] The iPhone Duo is left out of the supported devices. Find out in M6 how Xcode and App Store Connect let a release exclude it, and write the setting down here.
 
+**E1. Engine: telling people apart.** A separate effort by the engine developer, in parallel with M6. It blocks the App Store submission, not M6. Details are in [Calibration](#calibration-engine-effort-e1-required-before-any-release).
+- [ ] `maxAppearanceDistance` is set from measurements, and mixed-people sets are refused.
+- [ ] Real groups still work: the same-group sets are still treated as one group, including photos where a person blinks, turns or is partly hidden.
+
 **Speed goal:** a few seconds for about 6 photos on a recent iPhone. This is a goal, not a limit. Measure first, then tune; detection takes the most time.
+
+**Measured in Milestone 5** (an iPhone Air, a Debug build, photos of one real group, December 2026):
+
+| Photos | Time | Memory at start | Peak memory |
+|---|---|---|---|
+| 6 | 4.2 s | 74 MB | 306 MB |
+| 7 | 5.2 s | 78 MB | 369 MB |
+| 10 | 6.6 to 7.4 s | 44 to 45 MB | 664 to 670 MB |
+
+The 6-photo time meets the goal. Memory grows with the photo count, so the 10-photo peak is the number to watch on older phones. A Release build was not measured; the engine runs the same code, but Release may be faster.
 
 ---
 ## Open questions
@@ -353,4 +371,5 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - Results are limited to about 12 MP.
 - Added the app flow, testing, calibration, milestones and acceptance criteria. Project rules moved here from `CLAUDE.md`.
 - Settled during Milestone 2: what "Choose More" does, how long the limited notice stays dismissed, when the deleted-photo check applies, where picked photos get their date, and the debug launch arguments for UI tests.
+- Calibration moved out of Milestone 5 into engine effort E1. Milestone 5 measured speed and memory and found that the current matching can't separate strangers from real matches by one distance limit. When no photo needs fixing, Home now marks the best photo with a star.
 - The iPhone Duo is dropped from Lite, so its layout is no longer an open question. Lite supports iPhones in portrait only.
