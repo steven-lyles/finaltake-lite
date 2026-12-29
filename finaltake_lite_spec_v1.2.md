@@ -311,8 +311,8 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - [x] App logic tests for the photo set pass, and every arrow to and from the picker has a UI test.
 
 **M3. Generation.** Loading, progress, cancel, outcomes, and moving to and from Final Take.
-- [ ] Every row of the outcomes table has a unit test.
-- [ ] The Generate, Cancel and Start Over UI tests pass on an iPhone.
+- [x] Every row of the outcomes table has a unit test.
+- [x] The Generate, Cancel and Start Over UI tests pass on an iPhone.
 - [ ] A real set of 6 photos works on an iPhone, and Cancel returns to Home.
 - [ ] The screen stays responsive during generation.
 

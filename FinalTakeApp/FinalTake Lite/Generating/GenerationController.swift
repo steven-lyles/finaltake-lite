@@ -1,5 +1,6 @@
 import FinalTakeCore
 import Observation
+import os
 import UIKit
 
 /// Runs one generation at a time and tells the screens what to show: the overlay, an alert or Final Take.
@@ -63,6 +64,7 @@ final class GenerationController {
   private func finish(with result: Result<FinalTakeOutput, FinalTakeError>) {
     task = nil
     UIApplication.shared.isIdleTimerDisabled = false
+    logDebugDetails(of: result)
     // The user cancelled: whatever the engine returned is not wanted.
     guard showsOverlay else { return }
     showsOverlay = false
@@ -74,5 +76,25 @@ final class GenerationController {
     case .returnHome:
       break
     }
+  }
+
+  /// Debug builds log the engine's measurements after each run. They are needed to set
+  /// `Thresholds.maxAppearanceDistance` in Milestone 5 (spec, Calibration). The engine's `details.note`
+  /// is for logs only and never reaches the screen.
+  private func logDebugDetails(of result: Result<FinalTakeOutput, FinalTakeError>) {
+    #if DEBUG
+    let log = Logger(subsystem: "FinalTakeLite", category: "generation")
+    switch result {
+    case .success(let output):
+      let distances = output.matchDistances.map { String(format: "%.3f", $0) }.joined(separator: ", ")
+      log.debug("""
+        outcome=\(String(describing: output.outcome)) improved=\(output.improvedFaceCount) \
+        unimproved=\(output.unimprovedFaceCount) missing=\(output.missingPersonCount) \
+        matchDistances=[\(distances)]
+        """)
+    case .failure(let error):
+      log.debug("failed: \(String(describing: error))")
+    }
+    #endif
   }
 }
