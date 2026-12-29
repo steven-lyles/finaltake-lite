@@ -14,7 +14,7 @@ nonisolated enum PhotoSaveError: Error, Equatable {
   var message: String {
     switch self {
     case .permissionDenied:
-      String(localized: "FinalTake Lite can't save to Photos without permission. Allow access in Settings, then try again.")
+      String(localized: "FinalTake Lite can't save to Photos without permission. Allow access in Settings > Privacy & Security > Photos > FinalTake Lite, then try again.")
     case .encodingFailed:
       String(localized: "Your Final Take couldn't be prepared for saving. Please try again.")
     case .failed:

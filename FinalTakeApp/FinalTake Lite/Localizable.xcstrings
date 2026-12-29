@@ -481,18 +481,6 @@
         }
       }
     },
-    "FinalTake Lite can't save to Photos without permission. Allow access in Settings, then try again." : {
-      "comment" : "Alert on the Final Take screen when the user has not allowed adding photos.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FinalTake Lite can't save to Photos without permission. Allow access in Settings, then try again."
-          }
-        }
-      }
-    },
     "Your Final Take couldn't be prepared for saving. Please try again." : {
       "comment" : "Alert on the Final Take screen when the image could not be encoded.",
       "extractionState" : "manual",
@@ -513,6 +501,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your Final Take couldn't be saved. Please try again."
+          }
+        }
+      }
+    },
+    "FinalTake Lite can't save to Photos without permission. Allow access in Settings > Privacy & Security > Photos > FinalTake Lite, then try again." : {
+      "comment" : "Alert on the Final Take screen when the user has not allowed adding photos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FinalTake Lite can't save to Photos without permission. Allow access in Settings > Privacy & Security > Photos > FinalTake Lite, then try again."
           }
         }
       }

@@ -317,9 +317,9 @@ Put the photo library behind a protocol so tests can replace it. Don't do that f
 - [x] The screen stays responsive during generation.
 
 **M4. Saving.**
-- [ ] The new photo appears in Photos with the base photo's date and location, and no original has changed.
+- [x] The new photo appears in Photos with the base photo's date and location, and no original has changed.
 - [x] The Save UI test passes on an iPhone.
-- [ ] A refused permission keeps the user on Final Take with an explanation.
+- [x] A refused permission keeps the user on Final Take with an explanation.
 
 **M5. Calibration and device testing.**
 - [ ] `maxAppearanceDistance` is set from measurements, and mixed-people sets are refused.

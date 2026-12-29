@@ -83,7 +83,7 @@ struct SaveControllerTests {
     let worked = await controller.save(makeOutput(), basePhoto: basePhoto(), library: FakePhotoLibrary(), saver: saver)
 
     #expect(!worked)
-    #expect(controller.alertMessage?.contains("Settings") == true)
+    #expect(controller.alertMessage?.contains("Settings > Privacy & Security > Photos > FinalTake Lite") == true)
     #expect(!controller.isSaving)
   }
 
