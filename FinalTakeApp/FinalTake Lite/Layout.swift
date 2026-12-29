@@ -37,6 +37,10 @@ enum Layout {
   /// Space between the bottom row and the bottom safe area. Zero matches the mockups.
   static let bottomRowBottomPadding: CGFloat = 0
 
+  // MARK: Saved message
+  /// Space between "Saved to Photos" and the bottom of the screen, above the bottom row.
+  static let savedMessageBottomPadding: CGFloat = 100
+
   // MARK: Final Take
   /// Moves the title and image up from the exact vertical center, as in the mockup.
   static let finalTakeContentLift: CGFloat = 80

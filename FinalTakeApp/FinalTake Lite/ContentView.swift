@@ -8,6 +8,8 @@ import SwiftUI
 /// its buttons reachable for VoiceOver and UI tests.
 struct ContentView: View {
   @State private var home: HomeViewModel
+  @State private var saving = SaveController()
+  private let saver: any PhotoSaving = SystemPhotoSaver()
 
   init() {
     _home = State(initialValue: HomeViewModel(library: Self.photoLibrary))
@@ -26,6 +28,11 @@ struct ContentView: View {
         }
       }
     }
+    .overlay(alignment: .bottom) {
+      if saving.showsSavedMessage {
+        SavedMessage().padding(.bottom, Layout.savedMessageBottomPadding)
+      }
+    }
     .alert(
       Text(verbatim: "FinalTake Lite"),
       isPresented: Binding(get: { generation.alertMessage != nil }, set: { if !$0 { generation.dismissAlert() } }),
@@ -42,12 +49,27 @@ struct ContentView: View {
         unimprovedFaceCount: take.unimprovedFaceCount,
         missingPersonCount: take.missingPersonCount
       ),
-      isSaving: false,
-      onSave: {
-        // TODO: Implement (Milestone 4: save to Photos)
-      },
+      isSaving: saving.isSaving,
+      onSave: { save(take) },
       onStartOver: onStartOver
     )
+    .alert(
+      Text(verbatim: "FinalTake Lite"),
+      isPresented: Binding(get: { saving.alertMessage != nil }, set: { if !$0 { saving.dismissAlert() } }),
+      actions: { Button("OK", action: saving.dismissAlert) },
+      message: { Text(saving.alertMessage ?? "") }
+    )
+  }
+
+  /// Save: on success Home comes back with the same photos and "Saved to Photos". On failure the user stays
+  /// on Final Take with an alert.
+  private func save(_ take: FinalTakeOutput) {
+    Task {
+      let basePhoto = home.photos.first { $0.id == take.baseImageID }
+      guard await saving.save(take, basePhoto: basePhoto, library: home.library, saver: saver) else { return }
+      home.generation.startOver()
+      await saving.showSavedMessage()
+    }
   }
 
   /// The real photo library. Debug builds can swap in a scripted one with launch arguments,
