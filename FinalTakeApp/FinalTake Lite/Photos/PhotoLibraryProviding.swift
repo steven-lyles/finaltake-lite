@@ -36,6 +36,10 @@ nonisolated protocol PhotoLibraryProviding: Sendable {
   /// from iCloud. Nil if it can't be loaded.
   func imageData(for id: String) async -> Data?
 
+  /// The date and location the library has for a photo, or nil if it can't be found (it was deleted, or the
+  /// app can't see it with limited access).
+  func metadata(for id: String) async -> PhotoMetadata?
+
   /// The identifiers from `ids` that still exist in the library.
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String>
 }

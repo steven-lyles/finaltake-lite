@@ -14,6 +14,7 @@ final class GatedPhotoLibrary: PhotoLibraryProviding, @unchecked Sendable {
   func newestPhotos(limit: Int) async -> [LibraryPhoto] { [] }
   func thumbnail(for id: String) async -> UIImage? { nil }
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String> { Set(ids) }
+  func metadata(for id: String) async -> PhotoMetadata? { nil }
 
   func imageData(for id: String) async -> Data? {
     requestedIDs.append(id)

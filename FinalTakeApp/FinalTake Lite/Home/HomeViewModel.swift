@@ -10,7 +10,8 @@ final class HomeViewModel {
   /// True once the user has removed, added, cleared or generated. Auto-load then leaves the set alone.
   fileprivate(set) var userChangedSet = false
   fileprivate(set) var limitedNoticeDismissed = false
-  fileprivate let library: any PhotoLibraryProviding
+  /// The photo library, also used to load full-size photos and the base photo's metadata.
+  let library: any PhotoLibraryProviding
   fileprivate var isRefreshing = false
   /// Runs the engine and decides what to show when it finishes.
   let generation: GenerationController

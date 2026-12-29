@@ -26,6 +26,12 @@ nonisolated enum SavedImageEncoder {
     return nil
   }
 
+  /// The same as `encode`, off the main thread: encoding a 12 MP image takes a moment.
+  @concurrent
+  static func encodeInBackground(_ image: CGImage, metadata: PhotoMetadata) async -> EncodedPhoto? {
+    encode(image, metadata: metadata)
+  }
+
   private static func encode(_ image: CGImage, as type: UTType, metadata: PhotoMetadata) -> Data? {
     let output = NSMutableData()
     guard let destination = CGImageDestinationCreateWithData(output, type.identifier as CFString, 1, nil) else {

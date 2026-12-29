@@ -60,6 +60,18 @@ nonisolated struct SystemPhotoLibrary: PhotoLibraryProviding {
     }
   }
 
+  func metadata(for id: String) async -> PhotoMetadata? {
+    guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return nil }
+    let location = asset.location.map {
+      PhotoLocation(
+        latitude: $0.coordinate.latitude,
+        longitude: $0.coordinate.longitude,
+        altitude: $0.verticalAccuracy >= 0 ? $0.altitude : nil
+      )
+    }
+    return PhotoMetadata(captureDate: asset.creationDate, location: location)
+  }
+
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String> {
     let result = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
     return Set(result.objects(at: IndexSet(0..<result.count)).map(\.localIdentifier))

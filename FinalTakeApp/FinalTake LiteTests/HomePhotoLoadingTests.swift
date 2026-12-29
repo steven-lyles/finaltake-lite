@@ -42,6 +42,11 @@ final class FakePhotoLibrary: PhotoLibraryProviding, @unchecked Sendable {
 
   func imageData(for id: String) async -> Data? { dataByID[id] }
 
+  /// Metadata by photo identifier, for tests that save.
+  var metadataByID: [String: PhotoMetadata] = [:]
+
+  func metadata(for id: String) async -> PhotoMetadata? { metadataByID[id] }
+
   func identifiersStillInLibrary(from ids: [String]) async -> Set<String> {
     Set(ids).intersection(photos.map(\.id))
   }
