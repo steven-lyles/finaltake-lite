@@ -1,462 +1,474 @@
 {
-  "sourceLanguage": "en",
-  "version": "1.0",
-  "strings": {
-    "Selected Photos": {
-      "comment": "Title at the top of Home.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selected Photos"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "[okami.forge@pm.me](mailto:okami.forge@pm.me)" : {
+      "comment" : "The feedback email address as a mail link. Keep the address unchanged.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[okami.forge@pm.me](mailto:okami.forge@pm.me)"
           }
         }
       }
     },
-    "Add at least 2 photos": {
-      "comment": "Hint on Home while fewer than 2 photos are selected.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add at least 2 photos"
+    "%lld photos is the limit. Remove one to add another." : {
+      "comment" : "Hint on Home when the set is full. The number is the most photos the app accepts.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld photos is the limit. Remove one to add another."
           }
         }
       }
     },
-    "About": {
-      "comment": "Title of the About sheet, and the label of the About button on Home.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "About"
+    "A Steven Lyles Venture" : {
+      "comment" : "Credit line under the studio logo on the About sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Steven Lyles Venture"
           }
         }
       }
     },
-    "Done": {
-      "comment": "Accessibility label of the checkmark button that closes the About sheet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
+    "About" : {
+      "comment" : "Title of the About sheet, and the label of the About button on Home.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
           }
         }
       }
     },
-    "Clear photos": {
-      "comment": "Accessibility label of the Reset button on Home.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear photos"
+    "Add at least %lld photos to create a Final Take." : {
+      "comment" : "Alert when too few photos were given. The number is the engine's minimum.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add at least %lld photos to create a Final Take."
           }
         }
       }
     },
-    "Generate Final Take": {
-      "comment": "Accessibility label of the Generate button on Home.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Generate Final Take"
+    "Add at least 2 photos" : {
+      "comment" : "Hint on Home while fewer than 2 photos are selected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add at least 2 photos"
           }
         }
       }
     },
-    "Choose photos": {
-      "comment": "Accessibility label of the button that opens the photo picker.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose photos"
+    "Allow photo access to load your latest shots automatically." : {
+      "comment" : "Message on the no-photos screen when photo access is denied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow photo access to load your latest shots automatically."
           }
         }
       }
     },
-    "Remove photo": {
-      "comment": "Accessibility label of the badge that removes a photo from the set.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove photo"
+    "Built in the…" : {
+      "comment" : "Credit line on the About sheet, followed by the studio name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built in the…"
           }
         }
       }
     },
-    "Selected photo": {
-      "comment": "Accessibility label of a photo thumbnail on Home.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selected photo"
+    "Cancel" : {
+      "comment" : "Button on the generating overlay that stops the work.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
           }
         }
       }
     },
-    "Creating your Final Take": {
-      "comment": "Text on the overlay shown while the Final Take is being created.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Creating your Final Take"
+    "Choose More" : {
+      "comment" : "Button in the limited access notice. Opens iOS's screen for sharing more photos with the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose More"
           }
         }
       }
     },
-    "Cancel": {
-      "comment": "Button on the generating overlay that stops the work.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
+    "Choose photos" : {
+      "comment" : "Accessibility label of the button that opens the photo picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose photos"
           }
         }
       }
     },
-    "The Final Take": {
-      "comment": "Title of the result screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Final Take"
+    "Clear photos" : {
+      "comment" : "Accessibility label of the Reset button on Home.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear photos"
           }
         }
       }
     },
-    "Your Final Take": {
-      "comment": "Accessibility label of the result image.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Final Take"
+    "Creating your Final Take" : {
+      "comment" : "Text on the overlay shown while the Final Take is being created.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating your Final Take"
           }
         }
       }
     },
-    "Save to Photos": {
-      "comment": "Accessibility label of the Save button on the result screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save to Photos"
+    "Dismiss" : {
+      "comment" : "Accessibility label of the button that closes the limited access notice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
           }
         }
       }
     },
-    "Start over": {
-      "comment": "Accessibility label of the button that discards the result and returns to Home.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start over"
+    "Done" : {
+      "comment" : "Accessibility label of the checkmark button that closes the About sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         }
       }
     },
-    "FinalTake Lite": {
-      "comment": "The app's name, shown on the About sheet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FinalTake Lite"
+    "Feedback & Issues:" : {
+      "comment" : "Label above the feedback email address on the About sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback & Issues:"
           }
         }
       }
     },
-    "Version %@ build %@": {
-      "comment": "Version line on the About sheet. First is the version, such as 1.0.1; second is the build number.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version %@ build %@"
+    "FinalTake can only see the photos you selected." : {
+      "comment" : "Notice on Home when the user shared only some of their photos with the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FinalTake can only see the photos you selected."
           }
         }
       }
     },
-    "Built in the…": {
-      "comment": "Credit line on the About sheet, followed by the studio name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Built in the…"
+    "FinalTake Lite" : {
+      "comment" : "The app's name, shown on the About sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FinalTake Lite"
           }
         }
       }
     },
-    "Ōkami Forge": {
-      "comment": "Studio name on the About sheet. Not translated.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ōkami Forge"
+    "Generate Final Take" : {
+      "comment" : "Accessibility label of the Generate button on Home.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate Final Take"
           }
         }
       }
     },
-    "A Steven Lyles Venture": {
-      "comment": "Credit line under the studio logo on the About sheet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Steven Lyles Venture"
+    "Good news: everyone already looks their best in one of these photos. There's nothing to fix." : {
+      "comment" : "Alert when the base photo already has everyone at their best.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good news: everyone already looks their best in one of these photos. There's nothing to fix."
           }
         }
       }
     },
-    "Feedback & Issues:": {
-      "comment": "Label above the feedback email address on the About sheet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feedback & Issues:"
+    "Improved %lld of %lld faces. The others didn't have a better match." : {
+      "comment" : "Shown under the result when some faces could not be improved. First number: improved faces. Second number: total faces.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improved %lld of %lld faces. The others didn't have a better match."
           }
         }
       }
     },
-    "[okami.forge@pm.me](mailto:okami.forge@pm.me)": {
-      "comment": "The feedback email address as a mail link. Keep the address unchanged.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[okami.forge@pm.me](mailto:okami.forge@pm.me)"
+    "OK" : {
+      "comment" : "The one button on every alert after generating.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
     },
-    "Improved %lld of %lld faces. The others didn't have a better match.": {
-      "comment": "Shown under the result when some faces could not be improved. First number: improved faces. Second number: total faces.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Improved %lld of %lld faces. The others didn't have a better match."
+    "Ōkami Forge" : {
+      "comment" : "Studio name on the About sheet. Not translated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ōkami Forge"
           }
         }
       }
     },
-    "Someone in your group isn't in this picture.": {
-      "comment": "Shown under the result when a person from the group is not in the base photo.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Someone in your group isn't in this picture."
+    "One of your photos couldn't be loaded. Check your connection or remove it, then try again." : {
+      "comment" : "Alert when a photo could not be loaded, for example from iCloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One of your photos couldn't be loaded. Check your connection or remove it, then try again."
           }
         }
       }
     },
-    "FinalTake can only see the photos you selected.": {
-      "comment": "Notice on Home when the user shared only some of their photos with the app.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FinalTake can only see the photos you selected."
+    "Open Settings" : {
+      "comment" : "Button that opens the iOS Settings page for this app so the user can allow photo access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
           }
         }
       }
     },
-    "Choose More": {
-      "comment": "Button in the limited access notice. Opens iOS's screen for sharing more photos with the app.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose More"
+    "Remove photo" : {
+      "comment" : "Accessibility label of the badge that removes a photo from the set.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove photo"
           }
         }
       }
     },
-    "Dismiss": {
-      "comment": "Accessibility label of the button that closes the limited access notice.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dismiss"
+    "Save to Photos" : {
+      "comment" : "Accessibility label of the Save button on the result screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Photos"
           }
         }
       }
     },
-    "Allow photo access to load your latest shots automatically.": {
-      "comment": "Message on the no-photos screen when photo access is denied.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allow photo access to load your latest shots automatically."
+    "Selected photo" : {
+      "comment" : "Accessibility label of a photo thumbnail on Home.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected photo"
           }
         }
       }
     },
-    "Open Settings": {
-      "comment": "Button that opens the iOS Settings page for this app so the user can allow photo access.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Settings"
+    "Selected Photos" : {
+      "comment" : "Title at the top of Home.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected Photos"
           }
         }
       }
     },
-    "%lld photos is the limit. Remove one to add another.": {
-      "comment": "Hint on Home when the set is full. The number is the most photos the app accepts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld photos is the limit. Remove one to add another."
+    "Someone in your group isn't in this picture." : {
+      "comment" : "Shown under the result when a person from the group is not in the base photo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone in your group isn't in this picture."
           }
         }
       }
     },
-    "Good news: everyone already looks their best in one of these photos. There's nothing to fix.": {
-      "comment": "Alert when the base photo already has everyone at their best.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Good news: everyone already looks their best in one of these photos. There's nothing to fix."
+    "Something went wrong creating your Final Take. Please try again." : {
+      "comment" : "Alert for an unexpected engine failure. The details go to the debug log.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something went wrong creating your Final Take. Please try again."
           }
         }
       }
     },
-    "We couldn't improve these photos. Try a few more shots taken close together.": {
-      "comment": "Alert when faces needed work but none could be replaced.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We couldn't improve these photos. Try a few more shots taken close together."
+    "Start over" : {
+      "comment" : "Accessibility label of the button that discards the result and returns to Home.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start over"
           }
         }
       }
     },
-    "Add at least %lld photos to create a Final Take.": {
-      "comment": "Alert when too few photos were given. The number is the engine's minimum.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add at least %lld photos to create a Final Take."
+    "The Final Take" : {
+      "comment" : "Title of the result screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Final Take"
           }
         }
       }
     },
-    "Use up to %lld photos.": {
-      "comment": "Alert when too many photos were given. The number is the engine's maximum.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use up to %lld photos."
+    "These don't look like photos of the same group. Try photos taken together." : {
+      "comment" : "Alert when the photos do not show the same group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These don't look like photos of the same group. Try photos taken together."
           }
         }
       }
     },
-    "We couldn't find any faces in these photos.": {
-      "comment": "Alert when no faces were detected.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We couldn't find any faces in these photos."
+    "Use up to %lld photos." : {
+      "comment" : "Alert when too many photos were given. The number is the engine's maximum.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use up to %lld photos."
           }
         }
       }
     },
-    "These don't look like photos of the same group. Try photos taken together.": {
-      "comment": "Alert when the photos do not show the same group.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "These don't look like photos of the same group. Try photos taken together."
+    "Version %@ build %@" : {
+      "comment" : "Version line on the About sheet. First is the version, such as 1.0.1; second is the build number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@ build %@"
           }
         }
       }
     },
-    "One of your photos couldn't be loaded. Check your connection or remove it, then try again.": {
-      "comment": "Alert when a photo could not be loaded, for example from iCloud.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One of your photos couldn't be loaded. Check your connection or remove it, then try again."
+    "We couldn't find any faces in these photos." : {
+      "comment" : "Alert when no faces were detected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't find any faces in these photos."
           }
         }
       }
     },
-    "Something went wrong creating your Final Take. Please try again.": {
-      "comment": "Alert for an unexpected engine failure. The details go to the debug log.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Something went wrong creating your Final Take. Please try again."
+    "We couldn't improve these photos. Try a few more shots taken close together." : {
+      "comment" : "Alert when faces needed work but none could be replaced.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't improve these photos. Try a few more shots taken close together."
+          }
+        }
+      }
+    },
+    "Your Final Take" : {
+      "comment" : "Accessibility label of the result image.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Final Take"
           }
         }
       }
     }
-  }
+  },
+  "version" : "1.0"
 }

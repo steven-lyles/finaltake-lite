@@ -23,7 +23,7 @@ struct HomeView: View {
       photoArea
       hints
       HomeBottomRow(
-        canGenerate: viewModel.canGenerate,
+        canGenerate: viewModel.canStartGenerating,
         canChoosePhotos: viewModel.canAddPhotos,
         onGenerate: viewModel.generate,
         onChoosePhotos: { showsPicker = true }

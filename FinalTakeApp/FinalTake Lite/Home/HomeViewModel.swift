@@ -12,10 +12,17 @@ final class HomeViewModel {
   fileprivate(set) var limitedNoticeDismissed = false
   fileprivate let library: any PhotoLibraryProviding
   fileprivate var isRefreshing = false
+  /// Runs the engine and decides what to show when it finishes.
+  let generation: GenerationController
 
-  init(photos: [SelectedPhoto] = [], library: any PhotoLibraryProviding = SystemPhotoLibrary()) {
+  init(
+    photos: [SelectedPhoto] = [],
+    library: any PhotoLibraryProviding = SystemPhotoLibrary(),
+    generation: GenerationController = GenerationController()
+  ) {
     self.photos = photos
     self.library = library
+    self.generation = generation
     self.access = library.currentAccess
     // Photos handed in at the start (previews and tests) are a set that is already decided,
     // so auto-load must not replace them.
@@ -24,6 +31,9 @@ final class HomeViewModel {
 
   /// Generate needs at least the engine's minimum number of photos.
   var canGenerate: Bool { photos.count >= FinalTakeEngine.minimumImageCount }
+
+  /// Generate also waits while an earlier run is still stopping after Cancel.
+  var canStartGenerating: Bool { canGenerate && !generation.isBusy }
 
   /// Reset is available as soon as there is one photo to clear.
   var canReset: Bool { !photos.isEmpty }
@@ -59,9 +69,11 @@ final class HomeViewModel {
     limitedNoticeDismissed = true
   }
 
+  /// Builds the Final Take from the photos on Home. The set counts as changed, so auto-load leaves it alone.
   func generate() {
+    guard canStartGenerating else { return }
     userChangedSet = true
-    // TODO: Implement (Milestone 3: load photos, run the engine, show progress and the result)
+    generation.start(photos: photos, library: library)
   }
 }
 
