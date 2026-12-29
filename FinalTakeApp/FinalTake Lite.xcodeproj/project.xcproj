@@ -58,18 +58,7 @@
           "kind": "group",
           "path": "sample-images",
           "children": [
-            {
-              "kind": "group",
-              "path": "group",
-              "children": [
-                { "path": "group-01.jpeg" },
-                { "path": "group-02.jpeg" },
-                { "path": "group-03.jpeg" },
-                { "path": "group-04.jpeg" },
-                { "path": "group-05.jpeg" },
-                { "path": "group-06.jpeg" },
-              ],
-            },
+            { "kind": "folder", "path": "group", "target-membership": [ "FinalTake Lite" ] },
             { "path": "AI-Group-shots.zip" },
             { "path": "final-take.jpeg" },
           ],
@@ -131,6 +120,7 @@
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Release]": "group-0*.jpeg",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "FinalTake-Lite-Info.plist",
         "INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription": "FinalTake Lite saves your Final Take to your photo library.",

@@ -1,10 +1,12 @@
 #if DEBUG
 import UIKit
 
-/// Sample photos for previews and UI tests, read from `design/sample-images/` in the repo.
+/// Sample photos for previews and UI tests.
 ///
-/// The images are read from disk by path, never added to the app bundle, so they cannot
-/// ship in the release app (spec, Sample images). This type exists in debug builds only.
+/// The six group photos are copied into debug builds only, so they also work on a real iPhone. Release builds
+/// exclude them (`EXCLUDED_SOURCE_FILE_NAMES`), so they cannot ship in the release app (spec, Sample images).
+/// Anything not in the bundle is read from `design/sample-images/` in the repo by path, which works on the Mac
+/// and in the Simulator. This type exists in debug builds only.
 enum SampleData {
   /// The repository root. This file is `<root>/FinalTakeApp/FinalTake Lite/Preview/SampleData.swift`.
   private static let repositoryRoot: URL = {
@@ -14,6 +16,12 @@ enum SampleData {
   }()
 
   private static func image(at relativePath: String) -> UIImage {
+    let file = URL(fileURLWithPath: relativePath)
+    if let bundled = Bundle.main.url(forResource: file.deletingPathExtension().lastPathComponent,
+                                     withExtension: file.pathExtension),
+       let image = UIImage(contentsOfFile: bundled.path) {
+      return image
+    }
     let path = repositoryRoot.appending(path: relativePath).path
     return UIImage(contentsOfFile: path) ?? UIImage()
   }

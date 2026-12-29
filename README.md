@@ -13,7 +13,7 @@ Five of the UI tests open the system photo picker, which shows the Simulator's o
 2. From the repo root, run `scripts/load-sample-photos.sh`.
 3. If more than one Simulator is running, the script lists them and stops. Run it again with the id in parentheses: `scripts/load-sample-photos.sh <device id>`.
 
-Do this once for each Simulator you test on. Running it again adds a second copy of the photos, which does no harm. The photos come from `design/sample-images/` and are never added to the app.
+Do this once for each Simulator you test on. Running it again adds a second copy of the photos, which does no harm. The photos come from `design/sample-images/`. Debug builds also carry a copy of the six group photos, so the UI tests work on a real iPhone too. Release builds exclude them, and `scripts/check-release-has-no-photos.sh` builds Release and fails if any photo file is inside.
 
 ---
 ## Running on your own iPhone
