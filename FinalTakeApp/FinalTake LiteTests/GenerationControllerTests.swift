@@ -36,7 +36,9 @@ final class GatedPhotoLibrary: PhotoLibraryProviding, @unchecked Sendable {
 
 /// The generation flow up to the engine. The engine itself is never replaced (spec, Testing), so the
 /// runs that reach it are covered by the UI tests on an iPhone.
+/// Serialized: every run switches the screen's idle timer, which is shared by the whole app.
 @MainActor
+@Suite(.serialized)
 struct GenerationControllerTests {
   private let twoPhotos = [PhotoFixtures.selectedPhoto("a", at: 0), PhotoFixtures.selectedPhoto("b", at: 20)]
 

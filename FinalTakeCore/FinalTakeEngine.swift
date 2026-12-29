@@ -58,7 +58,18 @@ public struct FinalTakeEngine: Sendable {
     try Task.checkCancellation()
     progress(1)
     return Self.output(from: result, decision: decision, baseImageID: inputs[result.basePhotoID].id,
-                       matchDistances: people.appearanceDistanceByFace.values.sorted())
+                       matchDistances: people.appearanceDistanceByFace.values.sorted(),
+                       matches: Self.faceMatches(of: people, inputs: inputs))
+  }
+
+  /// Every matched face with its person, photo and distance, so a large distance can be traced to its photos.
+  static func faceMatches(of people: PeopleMatch, inputs: [FinalTakeInput]) -> [FaceMatch] {
+    people.people.flatMap { person in
+      person.faceByPhoto.sorted { $0.key < $1.key }.map { photoID, faceID in
+        FaceMatch(personLabel: person.label, imageID: inputs[photoID].id,
+                  distance: people.appearanceDistanceByFace[faceID])
+      }
+    }
   }
 
   private func detectFaces(in photos: [SessionPhoto], progress: (Double) -> Void) throws -> [DetectedFace] {
@@ -92,7 +103,7 @@ public struct FinalTakeEngine: Sendable {
   }
 
   static func output(from result: FinalTakeResult, decision: BaseDecision, baseImageID: String,
-                     matchDistances: [Double] = []) -> FinalTakeOutput {
+                     matchDistances: [Double] = [], matches: [FaceMatch] = []) -> FinalTakeOutput {
     let missingCount = decision.missing.count
     let unimprovedCount = result.unfixed.filter { !decision.missing.contains($0.personID) }.count
     let outcome: FinalTakeOutput.Outcome = !result.accepted.isEmpty ? .improved
@@ -100,6 +111,6 @@ public struct FinalTakeEngine: Sendable {
     return FinalTakeOutput(image: result.image, baseImageID: baseImageID, outcome: outcome,
                            improvedFaceCount: result.accepted.count, unimprovedFaceCount: unimprovedCount,
                            missingPersonCount: missingCount, matchDistances: matchDistances,
-                           details: result)
+                           matches: matches, details: result)
   }
 }

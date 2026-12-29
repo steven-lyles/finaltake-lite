@@ -21,6 +21,16 @@ struct PersonMatcherTests {
     #expect(result.appearanceDistanceByFace == [3: 0.3, 4: 0.3, 5: 0.3])
   }
 
+  /// The debug log uses these to show which photos a large distance belongs to.
+  @Test func faceMatchesNameEachPersonsPhotoAndDistance() throws {
+    let result = try match(limit: 0.8) { first, second in second - first == 3 ? 0.3 : 1.0 }
+    let inputs = ["a", "b"].map { FinalTakeInput(id: $0, image: TestFixtures.image()) }
+    let matches = FinalTakeEngine.faceMatches(of: result, inputs: inputs)
+    #expect(matches.count == 6)
+    #expect(matches.first == FaceMatch(personLabel: "P1", imageID: "a", distance: nil))
+    #expect(matches[1] == FaceMatch(personLabel: "P1", imageID: "b", distance: 0.3))
+  }
+
   @Test func strangersAreKeptApartByTheAppearanceLimit() throws {
     let result = try match(limit: 0.8) { _, _ in 1.0 }
     #expect(result.people.count == 6)

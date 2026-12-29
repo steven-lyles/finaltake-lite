@@ -32,6 +32,22 @@ public struct FinalTakeInput: @unchecked Sendable {
   }
 }
 
+/// One face of one person in one photo, as the engine matched it. For debug logs only.
+public struct FaceMatch: Sendable, Equatable {
+  /// The person's label in the engine's logs: P1, P2, ...
+  public let personLabel: String
+  /// The `FinalTakeInput.id` of the photo the face is in.
+  public let imageID: String
+  /// Raw feature-print distance from the person's first face, or nil for that first face itself.
+  public let distance: Double?
+
+  public init(personLabel: String, imageID: String, distance: Double?) {
+    self.personLabel = personLabel
+    self.imageID = imageID
+    self.distance = distance
+  }
+}
+
 /// What the engine made, and what to tell the user about it.
 public struct FinalTakeOutput: @unchecked Sendable {
   public enum Outcome: Sendable, Equatable {
@@ -56,12 +72,15 @@ public struct FinalTakeOutput: @unchecked Sendable {
   /// Raw feature-print distance of every face match, smallest first. Used in debug builds to calibrate
   /// `Thresholds.maxAppearanceDistance`.
   public let matchDistances: [Double]
+  /// Which face of which person is in which photo, with its distance. Used in debug builds to see which matches
+  /// the larger distances belong to.
+  public let matches: [FaceMatch]
   /// Every swap attempt and measurement, for debug logs. The engine always fills it in. Its `note` is not written for users.
   public let details: FinalTakeResult?
 
   public init(image: CGImage, baseImageID: String, outcome: Outcome, improvedFaceCount: Int,
               unimprovedFaceCount: Int, missingPersonCount: Int = 0, matchDistances: [Double] = [],
-              details: FinalTakeResult? = nil) {
+              matches: [FaceMatch] = [], details: FinalTakeResult? = nil) {
     self.image = image
     self.baseImageID = baseImageID
     self.outcome = outcome
@@ -69,6 +88,7 @@ public struct FinalTakeOutput: @unchecked Sendable {
     self.unimprovedFaceCount = unimprovedFaceCount
     self.missingPersonCount = missingPersonCount
     self.matchDistances = matchDistances
+    self.matches = matches
     self.details = details
   }
 }

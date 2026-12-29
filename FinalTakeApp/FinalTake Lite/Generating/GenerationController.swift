@@ -21,6 +21,8 @@ final class GenerationController {
   #if DEBUG
   /// Speed and memory of the current run, logged when it ends (Milestone 5).
   @ObservationIgnored private var measurement: RunMeasurement?
+  /// Each photo's place on Home (1 is the top left), so the log can name photos the way the user sees them.
+  @ObservationIgnored private var photoNumbers: [String: Int] = [:]
   #endif
 
   /// True from Generate until the work has stopped, even after Cancel hid the overlay.
@@ -34,6 +36,7 @@ final class GenerationController {
     showsOverlay = true
     #if DEBUG
     measurement = RunMeasurement(photoCount: photos.count)
+    photoNumbers = Dictionary(uniqueKeysWithValues: photos.enumerated().map { ($1.id, $0 + 1) })
     #endif
     // Keep the screen on: generation can take a while without the user touching anything.
     UIApplication.shared.isIdleTimerDisabled = true
@@ -115,11 +118,28 @@ final class GenerationController {
         improved=\(output.improvedFaceCount) unimproved=\(output.unimprovedFaceCount) \
         missing=\(output.missingPersonCount) matchDistances=[\(distances)]
         """)
+      logMatches(of: output, to: log)
       logSwapAttempts(of: output, to: log)
     case .failure(let error):
       log.debug("failed: \(String(describing: error))")
     }
     #endif
+  }
+
+  /// One line per person: the photos they were found in, as places on Home, with the distance of each match.
+  /// The first photo has no distance. Large distances show which photos were paired and may be strangers.
+  private func logMatches(of output: FinalTakeOutput, to log: Logger) {
+    var order: [String] = []
+    var entries: [String: [String]] = [:]
+    for match in output.matches {
+      if entries[match.personLabel] == nil { order.append(match.personLabel) }
+      let number = photoNumbers[match.imageID].map(String.init) ?? "?"
+      let distance = match.distance.map { String(format: " d=%.3f", $0) } ?? " (first)"
+      entries[match.personLabel, default: []].append("photo \(number)\(distance)")
+    }
+    for label in order {
+      log.debug("person \(label): \(entries[label, default: []].joined(separator: "; "))")
+    }
   }
 
   /// Every swap the engine tried and every person it could not fix, so a surprising result can be explained.
